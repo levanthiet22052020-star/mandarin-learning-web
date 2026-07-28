@@ -31,12 +31,11 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
   padding:64px 64px 56px;position:relative;overflow:hidden;
 }
 .site-header::before{
-  content:'';position:absolute;inset:0;
+  content:'';position:absolute;inset:0;z-index:0;
   background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
-.site-header>*{position:relative;z-index:2;}
-.site-header>.snowflakes{z-index:1;}
-.snowflakes{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
+/* Tuyết nằm CÙNG LỚP với background ::before (z-index:0), dưới mọi chữ */
+.snowflakes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
 .sf{position:absolute;color:rgba(186,230,253,0.55);width:var(--sf-size,1rem);height:var(--sf-size,1rem);animation:fall linear infinite;opacity:0;will-change:transform,opacity;filter:blur(0.3px);}
 .sf>svg{width:100%;height:100%;display:block;}
 @keyframes fall{
@@ -45,12 +44,12 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
   90%{opacity:0.9;}
   100%{transform:translate(var(--sf-drift,0),110vh) rotate(360deg);opacity:0;}
 }
-.header-badge{display:inline-block;background:rgba(14,165,233,0.25);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:7px 20px;border-radius:20px;margin-bottom:18px;}
-.header-zh{font-family:var(--font-zh);font-size:4.2rem;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;position:relative;text-shadow:0 2px 12px rgba(0,0,0,0.55),0 0 30px rgba(37,99,235,0.4);}
-.header-py{color:#bfdbfe;font-size:1.7rem;letter-spacing:2px;margin-top:12px;text-shadow:0 1px 8px rgba(0,0,0,0.5);}
-.header-vn{color:rgba(255,255,255,0.5);font-size:1.35rem;margin-top:8px;}
-.header-meta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
-.h-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:1.1rem;padding:8px 22px;border-radius:20px;}
+.header-badge{display:inline-block;background:rgba(14,165,233,0.65);border:1px solid rgba(14,165,233,0.6);color:#fff;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:7px 20px;border-radius:20px;margin-bottom:18px;position:relative;z-index:2;backdrop-filter:blur(4px);}
+.header-zh{font-family:var(--font-zh);font-size:4.2rem;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;position:relative;z-index:2;text-shadow:0 2px 12px rgba(0,0,0,0.55),0 0 30px rgba(37,99,235,0.4);}
+.header-py{color:#bfdbfe;font-size:1.7rem;letter-spacing:2px;margin-top:12px;position:relative;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,0.5);}
+.header-vn{color:rgba(255,255,255,0.5);font-size:1.35rem;margin-top:8px;position:relative;z-index:2;}
+.header-meta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;position:relative;z-index:2;}
+.h-chip{background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);font-size:1.1rem;padding:8px 22px;border-radius:20px;backdrop-filter:blur(4px);position:relative;z-index:2;}
 
 /* TABS */
 .tab-nav{background:white;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
