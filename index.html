@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK · Bài 12 · 昨天下雪了</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="snowflakes" id="snow"></div>
+  <div class="header-badge">Bài 12</div>
+  <div class="header-zh">昨天下雪了</div>
+  <div class="header-py">Zuótiān xià xuě le</div>
+  <div class="header-vn">Hôm qua tuyết rơi rồi</div>
+  <div class="header-meta">
+    <span class="h-chip">❄️ Chủ đề: Thời tiết & Sức khỏe</span>
+    <span class="h-chip">📚 24 từ mới</span>
+    <span class="h-chip">💬 3 hội thoại</span>
+    <span class="h-chip">📐 3 điểm ngữ pháp</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('warmup',this)">🎯 Khởi động</button>
+  <button class="tab-btn" onclick="showTab('vocab',this)">📚 Từ mới</button>
+  <button class="tab-btn" onclick="showTab('flash',this)">🃏 Thẻ nhớ</button>
+  <button class="tab-btn" onclick="showTab('grammar',this)">📐 Ngữ pháp</button>
+  <button class="tab-btn" onclick="showTab('dialog',this)">💬 Hội thoại</button>
+  <button class="tab-btn" onclick="showTab('fill',this)">✏️ Điền từ</button>
+  <button class="tab-btn" onclick="showTab('sort',this)">🧩 Sắp xếp</button>
+  <button class="tab-btn" onclick="showTab('match',this)">🔗 Nối câu</button>
+  <button class="tab-btn" onclick="showTab('mc',this)">🎯 Trắc nghiệm</button>
+  <button class="tab-btn" onclick="showTab('convo',this)">🗣️ Luyện nói</button>
+</nav>
+
+<div class="main">
+
+<!-- ══ KHỞI ĐỘNG ══ -->
+<div id="warmup" class="section active">
+  <div class="sec-head">
+    <div class="sec-title">🎯 Khởi động <span class="sec-badge">热身</span></div>
+    <div class="sec-sub">Chọn đáp án chữ (A–F) tương ứng với mỗi hình ảnh thời tiết / sức khỏe</div>
+  </div>
+  <div class="warmup-grid" id="wu-grid"></div>
+  <div style="margin-bottom:16px;font-weight:600;color:var(--mid);font-size:0.9rem;">Các từ để nối:</div>
+  <div class="wu-options" id="wu-opts"></div>
+  <div style="min-height:24px;font-size:0.9rem;" id="wu-fb"></div>
+  <div class="wu-score" id="wu-score">
+    <div><div style="font-size:0.78rem;color:var(--mid)">Kết quả</div><div class="score-n" id="wu-score-n"></div></div>
+    <div class="score-m" id="wu-score-m"></div>
+  </div>
+</div>
+
+<!-- ══ TỪ MỚI ══ -->
+<div id="vocab" class="section">
+  <div class="sec-head">
+    <div class="sec-title">📚 Từ mới <span class="sec-badge">24 từ</span></div>
+    <div class="sec-sub">👆 Lướt xuống để xem danh sách từ · Trái: chữ + nghĩa · Phải: câu ví dụ · Chọn bài học để lọc</div>
+  </div>
+  <div class="lesson-tabs">
+    <button class="lesson-tab active" onclick="filterVocab(0,this)">Tất cả (24)</button>
+    <button class="lesson-tab" onclick="filterVocab(1,this)">📖 Bài 1 · Thời tiết (1–9)</button>
+    <button class="lesson-tab" onclick="filterVocab(2,this)">📖 Bài 2 · Tuyết rơi (10–15)</button>
+    <button class="lesson-tab" onclick="filterVocab(3,this)">📖 Bài 3 · Khám bệnh (16–24)</button>
+  </div>
+  <div class="vocab-grid" id="vocab-grid"></div>
+</div>
+
+<!-- ══ THẺ NHỚ ══ -->
+<div id="flash" class="section">
+  <div class="sec-head">
+    <div class="sec-title">🃏 Thẻ nhớ nhanh</div>
+    <div class="sec-sub">Đoán nghĩa trước, rồi bấm lật thẻ kiểm tra</div>
+  </div>
+  <div class="flash-nav">
+    <button class="flash-btn" onclick="flashPrev()">←</button>
+    <span class="flash-ctr" id="flash-ctr">1 / 24</span>
+    <button class="flash-btn" onclick="flashNext()">→</button>
+  </div>
+  <div class="flash-wrap">
+    <div class="flash-outer" id="flash-card" onclick="flipFlash()">
+      <div class="flash-face f-front">
+        <div class="f-emoji" id="ff-em"></div>
+        <div class="f-zh" id="ff-zh"></div>
+        <div class="f-py" id="ff-py"></div>
+        <div class="f-hint">Bấm để xem nghĩa</div>
+      </div>
+      <div class="flash-face f-back">
+        <div class="f-vn" id="fb-vn"></div>
+        <div class="f-py" id="fb-py" style="color:var(--teal)"></div>
+        <div class="f-ex" id="fb-ex"></div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:14px;">
+    <button class="btn-s" onclick="shuffleFlash()">🔀 Xáo trộn</button>
+  </div>
+</div>
+
+<!-- ══ NGỮ PHÁP ══ -->
+<div id="grammar" class="section">
+  <div class="sec-head">
+    <div class="sec-title">📐 Ngữ pháp <span class="sec-badge">3 điểm</span></div>
+    <div class="sec-sub">Ba điểm ngữ pháp quan trọng của bài</div>
+  </div>
+
+  <!-- G1 -->
+  <div class="grammar-card">
+    <div class="g-title"><span class="g-num">1</span>Câu phi chủ-vị (非主谓句)</div>
+    <div class="g-sub">Câu chỉ gồm từ hoặc cụm từ, không phân biệt chủ ngữ và vị ngữ. Thường dùng trong lời nói hàng ngày.</div>
+    <div class="g-rule">Các câu phi chủ-vị ngắn gọn, súc tích, thường dùng để miêu tả hiện tượng, cảm thán hoặc lời chào xã giao.</div>
+    <table class="g-table">
+      <thead><tr><th>Câu tiếng Trung</th><th>Phiên âm</th><th>Nghĩa tiếng Việt</th><th>Loại</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">下雨了。</td><td style="color:var(--soft);font-size:0.82rem">Xià yǔ le.</td><td style="color:var(--mid);font-size:0.85rem">Trời mưa rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">下雪了。</td><td style="color:var(--soft);font-size:0.82rem">Xià xuě le.</td><td style="color:var(--mid);font-size:0.85rem">Trời tuyết rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">上课了。</td><td style="color:var(--soft);font-size:0.82rem">Shàng kè le.</td><td style="color:var(--mid);font-size:0.85rem">Vào lớp rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">太棒了！</td><td style="color:var(--soft);font-size:0.82rem">Tài bàng le!</td><td style="color:var(--mid);font-size:0.85rem">Tuyệt vời quá!</td><td style="font-size:0.8rem;color:var(--warm)">Cảm thán</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">小心！</td><td style="color:var(--soft);font-size:0.82rem">Xiǎoxīn!</td><td style="color:var(--mid);font-size:0.85rem">Cẩn thận!</td><td style="font-size:0.8rem;color:var(--warm)">Cảm thán</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">对不起！</td><td style="color:var(--soft);font-size:0.82rem">Duìbuqǐ!</td><td style="color:var(--mid);font-size:0.85rem">Xin lỗi!</td><td style="font-size:0.8rem;color:var(--warm)">Xã giao</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">请进！</td><td style="color:var(--soft);font-size:0.82rem">Qǐng jìn!</td><td style="color:var(--mid);font-size:0.85rem">Mời vào!</td><td style="font-size:0.8rem;color:var(--warm)">Xã giao</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- G2 -->
+  <div class="grammar-card">
+    <div class="g-title"><span class="g-num">2</span>Trợ từ ngữ khí 「了(1)」</div>
+    <div class="g-sub">「了」đứng cuối câu hoặc tại chỗ ngừng trong câu, diễn đạt sự thay đổi hoặc tình huống mới xuất hiện.</div>
+    <div class="g-rule">
+      <strong>Khẳng định：</strong> Chủ ngữ + VP + <strong style="color:var(--sky-d)">了</strong><br>
+      <strong>Phủ định：</strong> <strong style="color:var(--red)">没</strong> + VP （không dùng 了 ở cuối）<br>
+      <strong>Nghi vấn：</strong> Chủ ngữ + VP + <strong style="color:var(--sky-d)">了</strong> + 吗？
+    </div>
+    <table class="g-table">
+      <thead><tr><th>Khẳng định</th><th>Phủ định (没)</th><th>Nghi vấn (吗)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">下雨<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Trời mưa rồi.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没下雨。<br><span style="color:var(--soft);font-size:0.78rem">Trời không mưa.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">下雨<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Trời mưa rồi chưa?</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">他去学校<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Anh ấy đi học rồi.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没去上学。<br><span style="color:var(--soft);font-size:0.78rem">Chưa đi học.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">弟弟起床<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Em đã dậy chưa?</span></td>
+        </tr>
+        <tr>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">昨天下雪<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Hôm qua tuyết rơi rồi.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没来公司。<br><span style="color:var(--soft);font-size:0.78rem">Không đến công ty.</span></td>
+          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">你吃饭<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Bạn ăn cơm chưa?</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>⚠️ Lưu ý：</strong> Phủ định dùng「<strong>没</strong>」, KHÔNG dùng「不了」. Cuối câu phủ định KHÔNG có「了」.</div>
+  </div>
+
+  <!-- G3 -->
+  <div class="grammar-card">
+    <div class="g-title"><span class="g-num">3</span>Cấu trúc 「太……了」</div>
+    <div class="g-sub">Diễn đạt mức độ rất cao, dùng để cảm thán (có thể là tích cực hoặc tiêu cực).</div>
+    <div class="g-rule"><strong>Cấu trúc：</strong> 太 + Tính từ / Cụm tính từ + <strong style="color:var(--sky-d)">了</strong></div>
+    <div class="formula-row">
+      <div class="fb fb-t">太</div>
+      <div class="fb fb-adj">Tính từ</div>
+      <div class="fb fb-le">了</div>
+      <div class="fb-arrow">→</div>
+      <span style="color:var(--mid);font-size:0.88rem">... quá! / ... lắm!</span>
+    </div>
+    <table class="g-table">
+      <thead><tr><th>Câu</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--red)">冷</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài lěng le!</td><td style="color:var(--mid);font-size:0.85rem">Lạnh quá!</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">这个杯子太<span style="color:var(--red)">小</span>了。</td><td style="color:var(--soft);font-size:0.82rem">Zhège bēizi tài xiǎo le.</td><td style="color:var(--mid);font-size:0.85rem">Cái cốc này nhỏ quá.</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--warm)">棒</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài bàng le!</td><td style="color:var(--mid);font-size:0.85rem">Tuyệt vời quá!</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">今天太<span style="color:var(--warm)">高兴</span>了。</td><td style="color:var(--soft);font-size:0.82rem">Jīntiān tài gāoxìng le.</td><td style="color:var(--mid);font-size:0.85rem">Hôm nay vui quá.</td></tr>
+        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--warm)">好吃</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài hàochi le!</td><td style="color:var(--mid);font-size:0.85rem">Ngon quá!</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>💡 Phân biệt 有点儿 và 一点儿：</strong><br>
+    • <strong>有点儿</strong> + Tính từ → mức độ nhỏ, thường hàm ý không tốt: 今天有点儿冷 (Hôm nay hơi lạnh)<br>
+    • Tính từ + <strong>一点儿</strong> → so sánh / yêu cầu: 便宜一点儿吧 (Rẻ hơn một chút đi)</div>
+  </div>
+</div>
+
+<!-- ══ HỘI THOẠI ══ -->
+<div id="dialog" class="section">
+  <div class="sec-head">
+    <div class="sec-title">💬 Hội thoại <span class="sec-badge">3 đoạn</span></div>
+    <div class="sec-sub">Ba tình huống hội thoại trong bài học</div>
+  </div>
+  <div class="dlg-tabs">
+    <button class="dlg-tb active" onclick="showDlg(0,this)">1 · Hỏi thăm thời tiết</button>
+    <button class="dlg-tb" onclick="showDlg(1,this)">2 · Trời tuyết, vắng mặt</button>
+    <button class="dlg-tb" onclick="showDlg(2,this)">3 · Khám bệnh</button>
+  </div>
+  <div id="dlg-wrap"></div>
+</div>
+
+<!-- ══ ĐIỀN TỪ ══ -->
+<div id="fill" class="section">
+  <div class="sec-head">
+    <div class="sec-title">✏️ Điền vào chỗ trống</div>
+    <div class="sec-sub">Điền từ/cụm từ thích hợp để hoàn thành câu</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="fill-prog" style="width:0%"></div></div>
+  <div id="fill-list"></div>
+  <div class="btn-row">
+    <button class="btn-p" onclick="checkFill()">Kiểm tra đáp án</button>
+    <button class="btn-s" onclick="resetFill()">Làm lại</button>
+  </div>
+  <div class="score-box" id="fill-score">
+    <div><div style="font-size:0.78rem;color:var(--mid)">Điểm số</div><div class="score-n" id="fill-sn"></div></div>
+    <div class="score-m" id="fill-sm"></div>
+  </div>
+</div>
+
+<!-- ══ SẮP XẾP ══ -->
+<div id="sort" class="section">
+  <div class="sec-head">
+    <div class="sec-title">🧩 Sắp xếp thành câu</div>
+    <div class="sec-sub">Bấm các từ theo đúng thứ tự · Bấm từ đã đặt để xóa</div>
+  </div>
+  <div id="sort-list"></div>
+  <div class="btn-row">
+    <button class="btn-p" onclick="checkSort()">Kiểm tra</button>
+    <button class="btn-s" onclick="resetSort()">Làm lại</button>
+  </div>
+  <div class="score-box" id="sort-score">
+    <div><div style="font-size:0.78rem;color:var(--mid)">Điểm số</div><div class="score-n" id="sort-sn"></div></div>
+    <div class="score-m" id="sort-sm"></div>
+  </div>
+</div>
+
+<!-- ══ NỐI CÂU ══ -->
+<div id="match" class="section">
+  <div class="sec-head">
+    <div class="sec-title">🔗 Nối câu</div>
+    <div class="sec-sub">Bấm bên trái → bấm bên phải để nối đúng</div>
+  </div>
+  <div class="m-fb" id="m-fb"></div>
+  <div class="match-grid">
+    <div><div class="mcol-title">Vế đầu</div><div id="m-left"></div></div>
+    <div><div class="mcol-title">Vế sau / Nghĩa</div><div id="m-right"></div></div>
+  </div>
+  <div class="btn-row"><button class="btn-s" onclick="resetMatch()">Làm lại</button></div>
+</div>
+
+<!-- ══ TRẮC NGHIỆM ══ -->
+<div id="mc" class="section">
+  <div class="sec-head">
+    <div class="sec-title">🎯 Trắc nghiệm</div>
+    <div class="sec-sub">Chọn đáp án đúng nhất — kết quả hiện ngay</div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="mc-prog" style="width:0%"></div></div>
+  <div id="mc-list"></div>
+  <div class="score-box" id="mc-score">
+    <div><div style="font-size:0.78rem;color:var(--mid)">Điểm số</div><div class="score-n" id="mc-sn"></div></div>
+    <div class="score-m" id="mc-sm"></div>
+  </div>
+</div>
+
+<!-- ══ LUYỆN NÓI ══ -->
+<div id="convo" class="section">
+  <div class="sec-head">
+    <div class="sec-title">🗣️ Luyện hội thoại</div>
+    <div class="sec-sub">Chọn vai, đọc câu hỏi, gõ câu trả lời của bạn rồi xem câu mẫu</div>
+  </div>
+  <div id="convo-wrap"></div>
+</div>
+
+</div><!-- /main -->
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
