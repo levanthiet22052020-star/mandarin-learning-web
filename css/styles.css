@@ -14,13 +14,13 @@
   --font-zh:'Noto Serif SC',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:20px;}
+html{font-size:24px;}
 body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:1.1rem;}
 
 /* HEADER */
 .site-header{
   background:linear-gradient(160deg,#0f172a 0%,#1e3a5f 40%,#0c4a6e 100%);
-  padding:56px 56px 48px;position:relative;overflow:hidden;
+  padding:64px 64px 56px;position:relative;overflow:hidden;
 }
 .site-header::before{
   content:'';position:absolute;inset:0;
@@ -29,12 +29,12 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .snowflakes{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
 .sf{position:absolute;color:rgba(255,255,255,0.6);font-size:1.2rem;animation:fall linear infinite;}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(120px) rotate(360deg);opacity:0;}}
-.header-badge{display:inline-block;background:rgba(14,165,233,0.25);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:16px;}
-.header-zh{font-family:var(--font-zh);font-size:3.4rem;font-weight:900;color:#fff;letter-spacing:3px;line-height:1;position:relative;}
-.header-py{color:#93c5fd;font-size:1.4rem;letter-spacing:2px;margin-top:10px;}
-.header-vn{color:rgba(255,255,255,0.5);font-size:1.15rem;margin-top:6px;}
-.header-meta{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap;}
-.h-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:0.98rem;padding:7px 18px;border-radius:20px;}
+.header-badge{display:inline-block;background:rgba(14,165,233,0.25);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:7px 20px;border-radius:20px;margin-bottom:18px;}
+.header-zh{font-family:var(--font-zh);font-size:4.2rem;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;position:relative;}
+.header-py{color:#93c5fd;font-size:1.7rem;letter-spacing:2px;margin-top:12px;}
+.header-vn{color:rgba(255,255,255,0.5);font-size:1.35rem;margin-top:8px;}
+.header-meta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
+.h-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:1.1rem;padding:8px 22px;border-radius:20px;}
 
 /* TABS */
 .tab-nav{background:white;border-bottom:2px solid var(--border);display:flex;overflow-x:auto;padding:0 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.06);}
@@ -43,16 +43,16 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .tab-btn.active{color:var(--sky);border-bottom-color:var(--sky);}
 
 /* MAIN */
-.main{max-width:1600px;margin:0 auto;padding:40px 56px 72px;}
+.main{max-width:1920px;margin:0 auto;padding:48px 64px 80px;}
 .section{display:none;animation:fadeUp 0.3s ease;}
 .section.active{display:block;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 
 /* SECTION TITLES */
-.sec-head{margin-bottom:28px;}
-.sec-title{font-family:var(--font-zh);font-size:1.9rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px;margin-bottom:8px;}
-.sec-badge{background:var(--sky);color:white;font-size:0.9rem;font-weight:600;padding:5px 14px;border-radius:20px;letter-spacing:1px;}
-.sec-sub{color:var(--soft);font-size:1.15rem;}
+.sec-head{margin-bottom:32px;}
+.sec-title{font-family:var(--font-zh);font-size:2.2rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.sec-badge{background:var(--sky);color:white;font-size:1rem;font-weight:600;padding:6px 16px;border-radius:20px;letter-spacing:1px;}
+.sec-sub{color:var(--soft);font-size:1.3rem;}
 .divider{height:1px;background:var(--border);margin:24px 0;}
 
 /* ── KHỞI ĐỘNG ── */
@@ -89,8 +89,8 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .vocab-card.flipped{border-color:var(--sky);background:#f0f9ff;}
 /* Bên trái: số thứ tự + emoji + chữ Hán + pinyin + nghĩa */
 .vc-left{
-  flex:0 0 320px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
-  padding:18px 20px;display:flex;flex-direction:column;justify-content:center;
+  flex:0 0 380px;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);
+  padding:22px 24px;display:flex;flex-direction:column;justify-content:center;
   border-right:1px solid var(--border);position:relative;
 }
 .vc-num{
@@ -98,22 +98,22 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
   background:var(--sky);color:white;border-radius:50%;font-size:0.95rem;font-weight:700;
   display:flex;align-items:center;justify-content:center;font-family:'Be Vietnam Pro',sans-serif;
 }
-.vc-em{font-size:3rem;line-height:1;margin-bottom:8px;text-align:center;}
-.vc-zh{font-family:var(--font-zh);font-size:2.4rem;font-weight:700;color:var(--ink);line-height:1;margin-bottom:6px;}
-.vc-py{color:var(--sky);font-size:1.15rem;letter-spacing:1px;margin-bottom:8px;}
-.vc-vn{color:var(--ink2);font-size:1.15rem;font-weight:600;line-height:1.4;}
-.vc-tags{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;}
-.vc-pos-badge{background:var(--gold-l);color:var(--gold);font-size:0.82rem;font-weight:600;padding:3px 10px;border-radius:10px;}
-.vc-lesson-badge{background:var(--sky-l);color:var(--sky-d);font-size:0.82rem;font-weight:600;padding:3px 10px;border-radius:10px;}
+.vc-em{font-size:3.5rem;line-height:1;margin-bottom:10px;text-align:center;}
+.vc-zh{font-family:var(--font-zh);font-size:3rem;font-weight:700;color:var(--ink);line-height:1;margin-bottom:8px;}
+.vc-py{color:var(--sky);font-size:1.35rem;letter-spacing:1px;margin-bottom:10px;}
+.vc-vn{color:var(--ink2);font-size:1.35rem;font-weight:600;line-height:1.4;}
+.vc-tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;}
+.vc-pos-badge{background:var(--gold-l);color:var(--gold);font-size:0.9rem;font-weight:600;padding:4px 12px;border-radius:10px;}
+.vc-lesson-badge{background:var(--sky-l);color:var(--sky-d);font-size:0.9rem;font-weight:600;padding:4px 12px;border-radius:10px;}
 /* Bên phải: câu ví dụ */
 .vc-right{
-  flex:1;padding:18px 22px;display:flex;flex-direction:column;justify-content:center;gap:6px;background:white;
+  flex:1;padding:22px 26px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:white;
 }
 .vocab-card.flipped .vc-right{background:#f8fbff;}
-.vc-ex-lbl{font-size:0.78rem;color:var(--soft);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px;}
-.vc-ex-zh{font-family:var(--font-zh);font-size:1.3rem;color:var(--ink);line-height:1.5;}
-.vc-ex-py{color:var(--sky);font-size:1rem;letter-spacing:0.4px;}
-.vc-ex-vn{color:var(--mid);font-size:1.05rem;font-style:italic;}
+.vc-ex-lbl{font-size:0.88rem;color:var(--soft);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px;}
+.vc-ex-zh{font-family:var(--font-zh);font-size:1.7rem;color:var(--ink);line-height:1.5;}
+.vc-ex-py{color:var(--sky);font-size:1.2rem;letter-spacing:0.4px;}
+.vc-ex-vn{color:var(--mid);font-size:1.25rem;font-style:italic;}
 .flip-tip{text-align:center;color:var(--soft);font-size:1.05rem;margin-bottom:20px;}
 
 /* ── FLASHCARD ── */
