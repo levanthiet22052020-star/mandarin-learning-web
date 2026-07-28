@@ -53,6 +53,25 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .sec-title{font-family:var(--font-zh);font-size:2.2rem;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:12px;margin-bottom:10px;}
 .sec-badge{background:var(--sky);color:white;font-size:1rem;font-weight:600;padding:6px 16px;border-radius:20px;letter-spacing:1px;}
 .sec-sub{color:var(--soft);font-size:1.3rem;}
+
+/* Nút toggle Phiên âm (ẩn/hiện pinyin) */
+.py-toggle{
+  margin-top:16px;background:white;border:2px solid var(--sky);color:var(--sky);
+  padding:11px 24px;border-radius:24px;font-family:'Be Vietnam Pro',sans-serif;
+  font-size:1.1rem;font-weight:600;cursor:pointer;transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.py-toggle:hover{background:var(--sky-l);}
+.py-toggle.off{border-color:var(--mid);color:var(--mid);background:#f1f5f9;}
+.py-toggle.off:hover{background:#e2e8f0;}
+
+/* Khi section có class hide-py → ẩn mọi pinyin bên trong */
+.section.hide-py .vc-py,
+.section.hide-py .vc-ex-py,
+.section.hide-py .dlg-py,
+.section.hide-py .convo-ans-py,
+.section.hide-py .convo-inp-py,
+.section.hide-py [data-py]{display:none !important;}
 .divider{height:1px;background:var(--border);margin:24px 0;}
 
 /* ── KHỞI ĐỘNG ── */

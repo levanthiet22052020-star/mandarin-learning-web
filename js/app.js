@@ -56,6 +56,42 @@ function showTab(id,btn){
 }
 
 // ────────────────────────────────────────────
+// TOGGLE PINYIN (ẩn/hiện phiên âm trong section)
+// ────────────────────────────────────────────
+// state riêng cho mỗi section (lưu vào dataset để tồn tại qua re-render)
+const PY_TOGGLES = { vocab: true, convo: true };
+
+function togglePinyin(sectionId, btn) {
+  PY_TOGGLES[sectionId] = !PY_TOGGLES[sectionId];
+  const section = document.getElementById(sectionId);
+  if (PY_TOGGLES[sectionId]) {
+    section.classList.remove('hide-py');
+    if (btn) { btn.classList.remove('off'); btn.textContent = '🔊 Phiên âm: Bật'; }
+  } else {
+    section.classList.add('hide-py');
+    if (btn) { btn.classList.add('off'); btn.textContent = '🔇 Phiên âm: Tắt'; }
+  }
+}
+
+// Apply lại trạng thái toggle sau khi re-render (vd: khi buildVocab/buildConvo chạy lại)
+function applyPyToggles() {
+  ['vocab', 'convo'].forEach(id => {
+    const section = document.getElementById(id);
+    const btn = document.getElementById(id + '-py-toggle');
+    if (!section || !btn) return;
+    if (!PY_TOGGLES[id]) {
+      section.classList.add('hide-py');
+      btn.classList.add('off');
+      btn.textContent = '🔇 Phiên âm: Tắt';
+    } else {
+      section.classList.remove('hide-py');
+      btn.classList.remove('off');
+      btn.textContent = '🔊 Phiên âm: Bật';
+    }
+  });
+}
+
+// ────────────────────────────────────────────
 // WARMUP (Khởi động)
 // ────────────────────────────────────────────
 let wuCardSel=null,wuDone=new Set();
@@ -461,4 +497,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
   await loadDataFromApi();
   await buildAll();
+  applyPyToggles(); // Áp dụng trạng thái ẩn/hiện phiên âm
 });
