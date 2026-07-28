@@ -34,13 +34,16 @@ async function loadDataFromApi() {
 // ────────────────────────────────────────────
 function makeSnow(){
   const c=document.getElementById('snow');
-  for(let i=0;i<12;i++){
+  if(!c) return;
+  for(let i=0;i<24;i++){
     const s=document.createElement('span');
     s.className='sf';s.innerHTML=Icon.flake;
     s.style.left=Math.random()*100+'%';
-    s.style.animationDuration=(2+Math.random()*3)+'s';
-    s.style.animationDelay=Math.random()*3+'s';
-    s.style.fontSize=(0.8+Math.random()*1.2)+'rem';
+    s.style.top=Math.random()*100+'%';
+    s.style.animationDuration=(4+Math.random()*5)+'s';
+    s.style.animationDelay=(-Math.random()*5)+'s';
+    s.style.setProperty('--sf-size',(1.6+Math.random()*2.4)+'rem');
+    s.style.setProperty('--sf-drift',(Math.random()*40-20)+'px');
     c.appendChild(s);
   }
 }

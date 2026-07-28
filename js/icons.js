@@ -56,8 +56,8 @@ const Icon = {
   medical:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>',
   sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3Z"/></svg>',
 
-  // ── Snowflake riêng cho hiệu ứng nền ──
-  flake:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="m5 6 7 6 7-6M5 18l7-6 7 6"/></svg>',
+  // ── Snowflake riêng cho hiệu ứng nền (6 cánh chi tiết, giống tuyết thật) ──
+  flake:    '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="32" y1="4" x2="32" y2="60"/><line x1="6.5" y1="19" x2="57.5" y2="45"/><line x1="6.5" y1="45" x2="57.5" y2="19"/><path d="M32 4 L25 14 M32 4 L39 14 M32 60 L25 50 M32 60 L39 50 M32 22 L25 28 M32 22 L39 28 M32 42 L25 36 M32 42 L39 36"/><path d="M6.5 19 L15 17 M6.5 19 L10 27 M57.5 45 L49 47 M57.5 45 L54 37 M6.5 45 L10 37 M6.5 45 L15 47 M57.5 19 L54 27 M57.5 19 L49 17"/><circle cx="32" cy="32" r="3" fill="currentColor" stroke="none"/></svg>',
 };
 
 // Map emoji hiện tại (field `em` trong vocab data) → SVG icon
