@@ -56,40 +56,9 @@ function showTab(id,btn){
 }
 
 // ────────────────────────────────────────────
-// TOGGLE PINYIN (ẩn/hiện phiên âm trong section)
+// TOGGLE PINYIN (ẩn/hiện phiên âm theo từng item)
 // ────────────────────────────────────────────
-// state riêng cho mỗi section (mặc định ẨN pinyin để người học tự đọc)
-const PY_TOGGLES = { vocab: false, convo: false };
-
-function togglePinyin(sectionId, btn) {
-  PY_TOGGLES[sectionId] = !PY_TOGGLES[sectionId];
-  const section = document.getElementById(sectionId);
-  if (PY_TOGGLES[sectionId]) {
-    section.classList.remove('hide-py');
-    if (btn) { btn.classList.remove('off'); btn.textContent = '🔊 Phiên âm: Bật'; }
-  } else {
-    section.classList.add('hide-py');
-    if (btn) { btn.classList.add('off'); btn.textContent = '🔇 Phiên âm: Tắt'; }
-  }
-}
-
-// Apply lại trạng thái toggle sau khi re-render (vd: khi buildVocab/buildConvo chạy lại)
-function applyPyToggles() {
-  ['vocab', 'convo'].forEach(id => {
-    const section = document.getElementById(id);
-    const btn = document.getElementById(id + '-py-toggle');
-    if (!section || !btn) return;
-    if (!PY_TOGGLES[id]) {
-      section.classList.add('hide-py');
-      btn.classList.add('off');
-      btn.textContent = '🔇 Phiên âm: Tắt';
-    } else {
-      section.classList.remove('hide-py');
-      btn.classList.remove('off');
-      btn.textContent = '🔊 Phiên âm: Bật';
-    }
-  });
-}
+/* Bật/tắt pinyin cho 1 item (vocab-card hoặc convo-line) — định nghĩa ở buildConvo */
 
 // ────────────────────────────────────────────
 // WARMUP (Khởi động)
@@ -175,8 +144,8 @@ function buildVocab(){
   vocabData.forEach(v=>{
     const d=document.createElement('div');
     d.className='vocab-card';d.dataset.lesson=v.lesson;
-    // Bên trái: số + emoji + chữ Hán + pinyin + nghĩa + tags
-    // Bên phải: câu ví dụ
+    // Bên trái: số thứ tự + emoji + chữ Hán + pinyin + nghĩa
+    // Bên phải: câu ví dụ + nút bật pinyin riêng
     d.innerHTML=`
     <div class="vc-left">
       <span class="vc-num">${v.n}</span>
@@ -190,7 +159,10 @@ function buildVocab(){
       </div>
     </div>
     <div class="vc-right">
-      <div class="vc-ex-lbl">📖 Ví dụ</div>
+      <div class="vc-ex-head">
+        <div class="vc-ex-lbl">📖 Ví dụ</div>
+        <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'vocab-card')">🔊</button>
+      </div>
       <div class="vc-ex-zh">${v.ex_zh}</div>
       <div class="vc-ex-py">${v.ex_py}</div>
       <div class="vc-ex-vn">${v.ex_vn}</div>
@@ -463,7 +435,10 @@ function buildConvo(){
         <div class="convo-prompt" style="color:var(--sky-d)">❓ ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
         <div class="convo-hint">${p.q_vn}</div>
         <textarea class="convo-inp" id="ci${ci}_${pi}" placeholder="Viết câu trả lời của bạn bằng tiếng Trung..."></textarea>
-        <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu ▾</button>
+        <div class="convo-actions">
+          <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu ▾</button>
+          <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'convo-line')">🔊</button>
+        </div>
         <div class="convo-ans" id="ca${ci}_${pi}">
           <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;">${p.a}</div>
           <div class="convo-ans-py">${p.a_py}</div>
@@ -476,6 +451,14 @@ function buildConvo(){
   });
 }
 function toggleAns(id){document.getElementById(id).classList.toggle('show');}
+
+/* Bật/tắt pinyin cho 1 item (vocab-card hoặc convo-line) */
+function toggleItemPy(btn, parentClass){
+  const parent = btn.closest('.' + parentClass);
+  if (!parent) return;
+  const on = parent.classList.toggle('show-py');
+  btn.classList.toggle('active', on);
+}
 
 // ────────────────────────────────────────────
 // INIT
@@ -497,5 +480,4 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
   await loadDataFromApi();
   await buildAll();
-  applyPyToggles(); // Áp dụng trạng thái ẩn/hiện phiên âm
 });

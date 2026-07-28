@@ -54,24 +54,21 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .sec-badge{background:var(--sky);color:white;font-size:1rem;font-weight:600;padding:6px 16px;border-radius:20px;letter-spacing:1px;}
 .sec-sub{color:var(--soft);font-size:1.3rem;}
 
-/* Nút toggle Phiên âm (ẩn/hiện pinyin) */
-.py-toggle{
-  margin-top:16px;background:white;border:2px solid var(--sky);color:var(--sky);
-  padding:11px 24px;border-radius:24px;font-family:'Be Vietnam Pro',sans-serif;
-  font-size:1.1rem;font-weight:600;cursor:pointer;transition:all 0.2s;
-  display:inline-flex;align-items:center;gap:8px;
+/* Nút bật phiên âm từng item (vocab / convo) */
+.py-btn{
+  background:white;border:1.5px solid var(--border);color:var(--mid);
+  width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;line-height:1;padding:0;
 }
-.py-toggle:hover{background:var(--sky-l);}
-.py-toggle.off{border-color:var(--mid);color:var(--mid);background:#f1f5f9;}
-.py-toggle.off:hover{background:#e2e8f0;}
+.py-btn:hover{border-color:var(--sky);color:var(--sky);background:var(--sky-l);}
+.py-btn.active{background:var(--sky);border-color:var(--sky);color:white;}
 
-/* Khi section có class hide-py → ẩn mọi pinyin bên trong */
-.section.hide-py .vc-py,
-.section.hide-py .vc-ex-py,
-.section.hide-py .dlg-py,
-.section.hide-py .convo-ans-py,
-.section.hide-py .convo-inp-py,
-.section.hide-py [data-py]{display:none !important;}
+/* Pinyin mặc định ẨN — chỉ hiện khi .show-py */
+.vc-py,.vc-ex-py,.convo-ans-py{display:none;}
+.vocab-card.show-py .vc-py,
+.vocab-card.show-py .vc-ex-py{display:block;}
+.convo-line.show-py .convo-ans-py{display:block;}
 .divider{height:1px;background:var(--border);margin:24px 0;}
 
 /* ── KHỞI ĐỘNG ── */
@@ -130,6 +127,7 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 }
 .vocab-card.flipped .vc-right{background:#f8fbff;}
 .vc-ex-lbl{font-size:0.88rem;color:var(--soft);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:4px;}
+.vc-ex-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;}
 .vc-ex-zh{font-family:var(--font-zh);font-size:1.7rem;color:var(--ink);line-height:1.5;}
 .vc-ex-py{color:var(--sky);font-size:1.2rem;letter-spacing:0.4px;}
 .vc-ex-vn{color:var(--mid);font-size:1.25rem;font-style:italic;}
@@ -267,8 +265,9 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .convo-ans.show{display:block;}
 .convo-ans-py{font-size:1rem;color:var(--soft);margin-top:4px;}
 .convo-ans-vn{font-size:1.1rem;color:var(--mid);margin-top:3px;}
-.show-ans-btn{padding:9px 20px;border:1.5px solid var(--border);border-radius:22px;background:none;font-size:1rem;color:var(--soft);cursor:pointer;margin-top:8px;font-family:'Be Vietnam Pro',sans-serif;transition:all 0.2s;}
+.show-ans-btn{padding:9px 20px;border:1.5px solid var(--border);border-radius:22px;background:none;font-size:1rem;color:var(--soft);cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;transition:all 0.2s;}
 .show-ans-btn:hover{border-color:var(--sky);color:var(--sky);}
+.convo-actions{display:flex;align-items:center;gap:10px;margin-top:10px;}
 
 /* WEATHER CARD GAME */
 .weather-game{background:white;border:1.5px solid var(--border);border-radius:20px;padding:28px;margin-bottom:26px;}
