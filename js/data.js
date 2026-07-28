@@ -4,7 +4,7 @@
    ============================================ */
 
 // Danh sách từ vựng (24 từ)
-const vocabData = [
+var vocabData = [
   // Bài 1
   {n:1,zh:'天气',py:'tiānqì',pos:'Danh từ',vn:'thời tiết',em:'🌤️',lesson:1,
    ex_zh:'今天天气怎么样？',ex_py:'Jīntiān tiānqì zěnmeyàng?',ex_vn:'Hôm nay thời tiết thế nào?'},
@@ -59,7 +59,7 @@ const vocabData = [
 ];
 
 // Dữ liệu phần khởi động (warmup)
-const wuData = [
+var wuData = [
   {img:'🌧️',label:'下雨',py:'xià yǔ',letter:'A',ans:'A'},
   {img:'🥶',label:'冷',py:'lěng',letter:'B',ans:'B'},
   {img:'🤒',label:'生病',py:'shēng bìng',letter:'C',ans:'C'},
@@ -69,7 +69,7 @@ const wuData = [
 ];
 
 // Dữ liệu hội thoại (3 đoạn)
-const dialogData = [
+var dialogData = [
   {
     scene:'在电话里 · Qua điện thoại',
     chars:['王一雪','王一飞'],
@@ -105,7 +105,7 @@ const dialogData = [
 ];
 
 // Dữ liệu bài tập điền từ (fill in the blank)
-const fillData = [
+var fillData = [
   {pre:'外边正在下',blank:'雪',post:'，太冷了。',hint:'(loại kết tủa từ bầu trời)',ans:'雪',exp:'雪 = tuyết; 下雪 = tuyết rơi'},
   {pre:'这里的天气不太好，下雨',blank:'了',post:'。',hint:'(trợ từ chỉ thay đổi)',ans:'了',exp:'了 ở cuối câu chỉ tình huống mới xuất hiện'},
   {pre:'今天',blank:'有点儿',post:'冷，我觉得很不舒服。',hint:'(hơi, một chút)',ans:'有点儿',exp:'有点儿 + tính từ = hơi... (thường hàm ý tiêu cực)'},
@@ -119,7 +119,7 @@ const fillData = [
 ];
 
 // Dữ liệu bài tập sắp xếp câu (sort)
-const sortData = [
+var sortData = [
   {words:['昨天','下雪','了'],ans:'昨天下雪了',vn:'Hôm qua tuyết rơi rồi.'},
   {words:['我','觉得','很','冷'],ans:'我觉得很冷',vn:'Tôi cảm thấy rất lạnh.'},
   {words:['他','生病了','没来','上课'],ans:'他生病了没来上课',vn:'Anh ấy bị ốm nên không đến lớp.'},
@@ -131,7 +131,7 @@ const sortData = [
 ];
 
 // Dữ liệu bài tập nối câu (match)
-const matchData = [
+var matchData = [
   {left:'昨天下雪了，',right:'太冷了。',ri:0},
   {left:'他生病了，',right:'没来上课。',ri:1},
   {left:'回家后',right:'再喝些热水。',ri:2},
@@ -141,7 +141,7 @@ const matchData = [
 ];
 
 // Dữ liệu trắc nghiệm (multiple choice)
-const mcData = [
+var mcData = [
   {q:'昨天___雪了。（Hôm qua tuyết rơi rồi）',opts:['上','下','来','去'],ans:1},
   {q:'今天有点儿___。（Hôm nay hơi lạnh）',opts:['热','好','冷','大'],ans:2},
   {q:'"没来上课"是___的否定形式。（Phủ định của 来上课了）',opts:['不来上课了','没来上课了','不来上课','没来上课'],ans:3},
@@ -157,7 +157,7 @@ const mcData = [
 ];
 
 // Dữ liệu luyện hội thoại (conversation practice)
-const convoData = [
+var convoData = [
   {
     title:'Hội thoại 1: Hỏi thăm thời tiết',
     pairs:[

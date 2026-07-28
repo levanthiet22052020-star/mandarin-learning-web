@@ -3,6 +3,33 @@
    ============================================ */
 
 // ────────────────────────────────────────────
+// DATA LOADER (Async — load từ API, fallback về data.js)
+// ────────────────────────────────────────────
+async function loadDataFromApi() {
+  try {
+    const res = await fetch(API_BASE + '/api/_export/all', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const all = await res.json();
+    if (all && Array.isArray(all.vocab) && all.vocab.length) {
+      // Ghi đè biến toàn cục từ data.js
+      vocabData = all.vocab;
+      wuData = all.warmup;
+      dialogData = all.dialogs;
+      fillData = all.fill;
+      sortData = all.sort;
+      matchData = all.match;
+      mcData = all.mc;
+      convoData = all.convo;
+      console.info('[APP] Đã load data từ API:', API_BASE);
+      return true;
+    }
+  } catch (e) {
+    console.warn('[APP] API không khả dụng, dùng data.js local:', e.message);
+  }
+  return false;
+}
+
+// ────────────────────────────────────────────
 // SNOWFLAKES
 // ────────────────────────────────────────────
 function makeSnow(){
@@ -417,7 +444,7 @@ function toggleAns(id){document.getElementById(id).classList.toggle('show');}
 // ────────────────────────────────────────────
 // INIT
 // ────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded',()=>{
+async function buildAll() {
   makeSnow();
   buildWarmup();
   buildVocab();
@@ -428,4 +455,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   buildMatch();
   buildMC();
   buildConvo();
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
+  await loadDataFromApi();
+  await buildAll();
 });

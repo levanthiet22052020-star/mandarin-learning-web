@@ -21,3 +21,7 @@ yarn-error.log*
 # Tạm
 *.log
 .tmp/
+
+# Playwright test screenshots
+*-test.png
+web-test.png
