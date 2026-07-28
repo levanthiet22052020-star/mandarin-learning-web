@@ -36,7 +36,7 @@ function makeSnow(){
   const c=document.getElementById('snow');
   for(let i=0;i<12;i++){
     const s=document.createElement('span');
-    s.className='sf';s.textContent='❄';
+    s.className='sf';s.innerHTML=Icon.flake;
     s.style.left=Math.random()*100+'%';
     s.style.animationDuration=(2+Math.random()*3)+'s';
     s.style.animationDelay=Math.random()*3+'s';
@@ -75,7 +75,7 @@ function buildWarmup(){
   shuffled.forEach((w)=>{
     const d=document.createElement('div');
     d.className='wu-card';d.id='wuc_'+w.letter;
-    d.innerHTML=`<div class="wu-emoji">${w.img}</div><div class="wu-label"><span class="wu-q">？</span></div>`;
+    d.innerHTML=`<div class="wu-emoji">${warmupIcon(w)}</div><div class="wu-label"><span class="wu-q">?</span></div>`;
     d.onclick=()=>selectWuCard(w.letter,d);
     grid.appendChild(d);
   });
@@ -109,16 +109,16 @@ function selectWuOpt(letter){
     cardEl.style.borderColor='';
     optEl.classList.add('sel-ok');
     wuDone.add(wuCardSel);wuDone.add('O'+letter);
-    document.getElementById('wu-fb').innerHTML='<span style="color:var(--green)">✓ Đúng rồi!</span>';
+    document.getElementById('wu-fb').innerHTML='<span style="color:var(--green)">'+Icon.check+' Đúng rồi!</span>';
     if(wuDone.size===12){
       const sb=document.getElementById('wu-score');
       sb.style.display='flex';
       document.getElementById('wu-score-n').textContent='6/6';
-      document.getElementById('wu-score-m').textContent='🎉 Hoàn hảo! Bạn đã ghép đúng tất cả!';
+      document.getElementById('wu-score-m').innerHTML='<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo! Bạn đã ghép đúng tất cả!';
     }
   } else {
     optEl.classList.add('sel-err');
-    document.getElementById('wu-fb').innerHTML='<span style="color:var(--red)">✗ Chưa đúng, thử lại!</span>';
+    document.getElementById('wu-fb').innerHTML='<span style="color:var(--red)">'+Icon.x+' Chưa đúng, thử lại!</span>';
     setTimeout(()=>optEl.classList.remove('sel-err'),600);
   }
   wuCardSel=null;
@@ -149,7 +149,7 @@ function buildVocab(){
     d.innerHTML=`
     <div class="vc-left">
       <span class="vc-num">${v.n}</span>
-      <div class="vc-em">${v.em||''}</div>
+      <div class="vc-em">${vocabIcon(v)}</div>
       <div class="vc-zh">${v.zh}</div>
       <div class="vc-py">${v.py}</div>
       <div class="vc-vn">${v.vn}</div>
@@ -160,8 +160,8 @@ function buildVocab(){
     </div>
     <div class="vc-right">
       <div class="vc-ex-head">
-        <div class="vc-ex-lbl">📖 Ví dụ</div>
-        <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'vocab-card')">🔊</button>
+        <div class="vc-ex-lbl"><i class="ic ic-sm">${Icon.example}</i> Ví dụ</div>
+        <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'vocab-card')">${Icon.volume}</button>
       </div>
       <div class="vc-ex-zh">${v.ex_zh}</div>
       <div class="vc-ex-py">${v.ex_py}</div>
@@ -184,7 +184,7 @@ function filterVocab(lesson,btn){
 let fIdx=0,fOrder=[...Array(24).keys()],fFlip=false;
 function updateFlash(){
   const v=vocabData[fOrder[fIdx]];
-  document.getElementById('ff-em').textContent=v.em;
+  document.getElementById('ff-em').innerHTML=vocabIcon(v);
   document.getElementById('ff-zh').textContent=v.zh;
   document.getElementById('ff-py').textContent=v.py;
   document.getElementById('fb-vn').textContent=v.vn;
@@ -209,7 +209,7 @@ function buildDialogs(){
     const div=document.createElement('div');
     div.className='dlg-card'+(di===0?' active':'');
     div.id='dlg'+di;
-    let h=`<div class="dlg-scene">🎭 ${d.scene}</div>`;
+    let h=`<div class="dlg-scene"><i class="ic ic-sm">${Icon.chat}</i> ${d.scene}</div>`;
     d.lines.forEach(l=>{
       const isR=l.sp===1&&di<2||(l.sp===1&&di===2);
       const sc=spColors[l.sp]||spColors[0];
@@ -258,13 +258,13 @@ function checkFill(){
     card.className='quiz-card '+(c?'ok':'err');
     inp.className='q-inp '+(c?'ok':'err');
     fb.className='q-fb '+(c?'ok':'err');
-    fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.ans+'」— '+q.exp;
+    fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.ans+'」— '+q.exp;
     if(c)ok++;
   });
   const pct=Math.round(ok/fillData.length*100);
   const sb=document.getElementById('fill-score');sb.style.display='flex';
   document.getElementById('fill-sn').textContent=ok+'/'+fillData.length;
-  document.getElementById('fill-sm').textContent=pct===100?'🎉 Hoàn hảo!':pct>=70?'👍 Làm tốt!':'💪 Thử lại nhé!';
+  document.getElementById('fill-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo!':pct>=70?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Thử lại nhé!';
   document.getElementById('fill-prog').style.width=pct+'%';
 }
 function resetFill(){
@@ -320,13 +320,13 @@ function checkSort(){
     const az=document.getElementById('az'+i),fb=document.getElementById('sf'+i);
     az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
     fb.className='q-fb '+(c?'ok':'err');
-    fb.textContent=c?'✓ Đúng!':'✗ Đáp án：「'+s.ans+'」';
+    fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+s.ans+'」';
     if(c)ok++;
   });
   const pct=Math.round(ok/sortData.length*100);
   const sb=document.getElementById('sort-score');sb.style.display='flex';
   document.getElementById('sort-sn').textContent=ok+'/'+sortData.length;
-  document.getElementById('sort-sm').textContent=pct===100?'🎉 Xuất sắc!':pct>=60?'👍 Làm tốt!':'💪 Xem lại và thử lại!';
+  document.getElementById('sort-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':pct>=60?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!';
 }
 function resetSort(){
   document.getElementById('sort-list').innerHTML='';
@@ -369,13 +369,13 @@ function mClickR(i){
     document.getElementById('ml'+mSel).classList.add('m-ok');
     document.getElementById('mr'+i).classList.add('m-ok');
     mDone.add('L'+mSel);mDone.add('R'+i);
-    document.getElementById('m-fb').innerHTML='<span style="color:var(--green)">✓ Đúng rồi!</span>';
+    document.getElementById('m-fb').innerHTML='<span style="color:var(--green)">'+Icon.check+' Đúng rồi!</span>';
     if(mDone.size===matchData.length*2)setTimeout(()=>document.getElementById('m-fb').innerHTML='<span style="color:var(--sky-d);font-weight:700">🎉 Hoàn thành! Xuất sắc!</span>',300);
   } else {
     document.getElementById('ml'+mSel).classList.remove('sel');
     const re=document.getElementById('mr'+i);
     re.classList.add('m-shake');
-    document.getElementById('m-fb').innerHTML='<span style="color:var(--red)">✗ Chưa đúng, thử lại!</span>';
+    document.getElementById('m-fb').innerHTML='<span style="color:var(--red)">'+Icon.x+' Chưa đúng, thử lại!</span>';
     setTimeout(()=>re.classList.remove('m-shake'),350);
   }
   mSel=null;
@@ -413,12 +413,12 @@ function checkMC(qi,chosen){
     else if(j===chosen&&!c)b.classList.add('sel-err');
   });
   fb.className='q-fb '+(c?'ok':'err');
-  fb.textContent=c?'✓ Đúng rồi!':'✗ Đáp án：「'+q.opts[q.ans]+'」';
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.opts[q.ans]+'」';
   const done=mcAns.filter(Boolean).length;
   let okC=0;mcData.forEach((_,i)=>{if(mcAns[i]&&document.getElementById('mf'+i).classList.contains('ok'))okC++;});
   const sb=document.getElementById('mc-score');sb.style.display='flex';
   document.getElementById('mc-sn').textContent=okC+'/'+done;
-  document.getElementById('mc-sm').textContent=done===mcData.length?(okC>=10?'🎉 Xuất sắc!':okC>=8?'👍 Giỏi lắm!':'💪 Xem lại và thử lại!'):'Đã trả lời '+done+'/'+mcData.length+' câu';
+  document.getElementById('mc-sm').innerHTML=done===mcData.length?(okC>=10?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':okC>=8?'<i class="ic ic-sm">'+Icon.thumb+'</i> Giỏi lắm!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!'):'Đã trả lời '+done+'/'+mcData.length+' câu';
   document.getElementById('mc-prog').style.width=(done/mcData.length*100)+'%';
 }
 
@@ -429,14 +429,14 @@ function buildConvo(){
   const w=document.getElementById('convo-wrap');
   convoData.forEach((c,ci)=>{
     let h=`<div class="convo-box">
-      <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;">🎭 ${c.title}</div>`;
+      <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;"><i class="ic ic-sm">${Icon.mic}</i> ${c.title}</div>`;
     c.pairs.forEach((p,pi)=>{
       h+=`<div class="convo-line">
-        <div class="convo-prompt" style="color:var(--sky-d)">❓ ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
+        <div class="convo-prompt" style="color:var(--sky-d)"><i class="ic ic-sm" style="vertical-align:middle;color:var(--sky)">'+Icon.help+'</i> ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
         <div class="convo-hint">${p.q_vn}</div>
         <textarea class="convo-inp" id="ci${ci}_${pi}" placeholder="Viết câu trả lời của bạn bằng tiếng Trung..."></textarea>
         <div class="convo-actions">
-          <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu ▾</button>
+          <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu <i class="ic ic-sm">'+Icon.chevron+'</i></button>
           <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'convo-line')">🔊</button>
         </div>
         <div class="convo-ans" id="ca${ci}_${pi}">
@@ -477,7 +477,17 @@ async function buildAll() {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+  // Fill tất cả icon placeholder [data-icon="name"] bằng SVG
+  renderIcons();
   // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
   await loadDataFromApi();
   await buildAll();
 });
+
+/* Fill icon vào các element có data-icon */
+function renderIcons() {
+  document.querySelectorAll('[data-icon]').forEach(el => {
+    const name = el.getAttribute('data-icon');
+    if (Icon[name]) el.innerHTML = Icon[name];
+  });
+}

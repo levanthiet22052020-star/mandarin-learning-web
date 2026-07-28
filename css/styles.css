@@ -17,6 +17,14 @@
 html{font-size:24px;}
 body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:1.1rem;}
 
+/* ICON SYSTEM (SVG inline) */
+.ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:-0.125em;width:1.1em;height:1.1em;}
+.ic>svg{width:100%;height:100%;display:block;}
+.ic-sm{width:1em;height:1em;vertical-align:-0.1em;}
+.h-chip .ic,.tab-btn .ic,.sec-title .ic{width:1.15em;height:1.15em;}
+.wu-emoji .ic,.vc-em .ic,.f-emoji .ic{width:1em;height:1em;}
+.py-btn .ic{width:1.1em;height:1.1em;}
+
 /* HEADER */
 .site-header{
   background:linear-gradient(160deg,#0f172a 0%,#1e3a5f 40%,#0c4a6e 100%);

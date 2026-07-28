@@ -17,25 +17,25 @@
   <div class="header-py">Zuótiān xià xuě le</div>
   <div class="header-vn">Hôm qua tuyết rơi rồi</div>
   <div class="header-meta">
-    <span class="h-chip">❄️ Chủ đề: Thời tiết & Sức khỏe</span>
-    <span class="h-chip">📚 24 từ mới</span>
-    <span class="h-chip">💬 3 hội thoại</span>
-    <span class="h-chip">📐 3 điểm ngữ pháp</span>
+    <span class="h-chip"><i class="ic" data-icon="snow"></i> Chủ đề: Thời tiết & Sức khỏe</span>
+    <span class="h-chip"><i class="ic" data-icon="book"></i> 24 từ mới</span>
+    <span class="h-chip"><i class="ic" data-icon="chat"></i> 3 hội thoại</span>
+    <span class="h-chip"><i class="ic" data-icon="compass"></i> 3 điểm ngữ pháp</span>
   </div>
 </header>
 
 <!-- TABS -->
 <nav class="tab-nav">
-  <button class="tab-btn active" onclick="showTab('warmup',this)">🎯 Khởi động</button>
-  <button class="tab-btn" onclick="showTab('vocab',this)">📚 Từ mới</button>
-  <button class="tab-btn" onclick="showTab('flash',this)">🃏 Thẻ nhớ</button>
-  <button class="tab-btn" onclick="showTab('grammar',this)">📐 Ngữ pháp</button>
-  <button class="tab-btn" onclick="showTab('dialog',this)">💬 Hội thoại</button>
-  <button class="tab-btn" onclick="showTab('fill',this)">✏️ Điền từ</button>
-  <button class="tab-btn" onclick="showTab('sort',this)">🧩 Sắp xếp</button>
-  <button class="tab-btn" onclick="showTab('match',this)">🔗 Nối câu</button>
-  <button class="tab-btn" onclick="showTab('mc',this)">🎯 Trắc nghiệm</button>
-  <button class="tab-btn" onclick="showTab('convo',this)">🗣️ Luyện nói</button>
+  <button class="tab-btn active" onclick="showTab('warmup',this)"><i class="ic" data-icon="target"></i> Khởi động</button>
+  <button class="tab-btn" onclick="showTab('vocab',this)"><i class="ic" data-icon="book"></i> Từ mới</button>
+  <button class="tab-btn" onclick="showTab('flash',this)"><i class="ic" data-icon="card"></i> Thẻ nhớ</button>
+  <button class="tab-btn" onclick="showTab('grammar',this)"><i class="ic" data-icon="compass"></i> Ngữ pháp</button>
+  <button class="tab-btn" onclick="showTab('dialog',this)"><i class="ic" data-icon="chat"></i> Hội thoại</button>
+  <button class="tab-btn" onclick="showTab('fill',this)"><i class="ic" data-icon="pen"></i> Điền từ</button>
+  <button class="tab-btn" onclick="showTab('sort',this)"><i class="ic" data-icon="shuffle"></i> Sắp xếp</button>
+  <button class="tab-btn" onclick="showTab('match',this)"><i class="ic" data-icon="link"></i> Nối câu</button>
+  <button class="tab-btn" onclick="showTab('mc',this)"><i class="ic" data-icon="target"></i> Trắc nghiệm</button>
+  <button class="tab-btn" onclick="showTab('convo',this)"><i class="ic" data-icon="mic"></i> Luyện nói</button>
 </nav>
 
 <div class="main">
@@ -43,7 +43,7 @@
 <!-- ══ KHỞI ĐỘNG ══ -->
 <div id="warmup" class="section active">
   <div class="sec-head">
-    <div class="sec-title">🎯 Khởi động <span class="sec-badge">热身</span></div>
+    <div class="sec-title"><i class="ic" data-icon="target"></i> Khởi động <span class="sec-badge">热身</span></div>
     <div class="sec-sub">Chọn đáp án chữ (A–F) tương ứng với mỗi hình ảnh thời tiết / sức khỏe</div>
   </div>
   <div class="warmup-grid" id="wu-grid"></div>
@@ -59,7 +59,7 @@
 <!-- ══ TỪ MỚI ══ -->
 <div id="vocab" class="section">
   <div class="sec-head">
-    <div class="sec-title">📚 Từ mới <span class="sec-badge">24 từ</span></div>
+    <div class="sec-title"><i class="ic" data-icon="book"></i> Từ mới <span class="sec-badge">24 từ</span></div>
     <div class="sec-sub">👆 Lướt xuống để xem danh sách từ · Bấm 🔊 bên mỗi từ để xem phiên âm</div>
   </div>
   <div class="lesson-tabs">
@@ -74,7 +74,7 @@
 <!-- ══ THẺ NHỚ ══ -->
 <div id="flash" class="section">
   <div class="sec-head">
-    <div class="sec-title">🃏 Thẻ nhớ nhanh</div>
+    <div class="sec-title"><i class="ic" data-icon="card"></i> Thẻ nhớ nhanh</div>
     <div class="sec-sub">Đoán nghĩa trước, rồi bấm lật thẻ kiểm tra</div>
   </div>
   <div class="flash-nav">
@@ -105,7 +105,7 @@
 <!-- ══ NGỮ PHÁP ══ -->
 <div id="grammar" class="section">
   <div class="sec-head">
-    <div class="sec-title">📐 Ngữ pháp <span class="sec-badge">3 điểm</span></div>
+    <div class="sec-title"><i class="ic" data-icon="compass"></i> Ngữ pháp <span class="sec-badge">3 điểm</span></div>
     <div class="sec-sub">Ba điểm ngữ pháp quan trọng của bài</div>
   </div>
 
@@ -191,7 +191,7 @@
 <!-- ══ HỘI THOẠI ══ -->
 <div id="dialog" class="section">
   <div class="sec-head">
-    <div class="sec-title">💬 Hội thoại <span class="sec-badge">3 đoạn</span></div>
+    <div class="sec-title"><i class="ic" data-icon="chat"></i> Hội thoại <span class="sec-badge">3 đoạn</span></div>
     <div class="sec-sub">Ba tình huống hội thoại trong bài học</div>
   </div>
   <div class="dlg-tabs">
@@ -205,7 +205,7 @@
 <!-- ══ ĐIỀN TỪ ══ -->
 <div id="fill" class="section">
   <div class="sec-head">
-    <div class="sec-title">✏️ Điền vào chỗ trống</div>
+    <div class="sec-title"><i class="ic" data-icon="pen"></i> Điền vào chỗ trống</div>
     <div class="sec-sub">Điền từ/cụm từ thích hợp để hoàn thành câu</div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="fill-prog" style="width:0%"></div></div>
@@ -223,7 +223,7 @@
 <!-- ══ SẮP XẾP ══ -->
 <div id="sort" class="section">
   <div class="sec-head">
-    <div class="sec-title">🧩 Sắp xếp thành câu</div>
+    <div class="sec-title"><i class="ic" data-icon="shuffle"></i> Sắp xếp thành câu</div>
     <div class="sec-sub">Bấm các từ theo đúng thứ tự · Bấm từ đã đặt để xóa</div>
   </div>
   <div id="sort-list"></div>
@@ -240,7 +240,7 @@
 <!-- ══ NỐI CÂU ══ -->
 <div id="match" class="section">
   <div class="sec-head">
-    <div class="sec-title">🔗 Nối câu</div>
+    <div class="sec-title"><i class="ic" data-icon="link"></i> Nối câu</div>
     <div class="sec-sub">Bấm bên trái → bấm bên phải để nối đúng</div>
   </div>
   <div class="m-fb" id="m-fb"></div>
@@ -254,7 +254,7 @@
 <!-- ══ TRẮC NGHIỆM ══ -->
 <div id="mc" class="section">
   <div class="sec-head">
-    <div class="sec-title">🎯 Trắc nghiệm</div>
+    <div class="sec-title"><i class="ic" data-icon="target"></i> Trắc nghiệm</div>
     <div class="sec-sub">Chọn đáp án đúng nhất — kết quả hiện ngay</div>
   </div>
   <div class="prog-bar"><div class="prog-fill" id="mc-prog" style="width:0%"></div></div>
@@ -268,7 +268,7 @@
 <!-- ══ LUYỆN NÓI ══ -->
 <div id="convo" class="section">
   <div class="sec-head">
-    <div class="sec-title">🗣️ Luyện hội thoại</div>
+    <div class="sec-title"><i class="ic" data-icon="mic"></i> Luyện hội thoại</div>
     <div class="sec-sub">Chọn vai, đọc câu hỏi, gõ câu trả lời của bạn rồi xem câu mẫu · Bấm 🔊 để xem phiên âm</div>
   </div>
   <div id="convo-wrap"></div>
@@ -278,6 +278,7 @@
 
 <script src="js/data.js"></script>
 <script src="js/config.js"></script>
+<script src="js/icons.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
