@@ -36,7 +36,7 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 }
 /* Tuyết nằm CÙNG LỚP với background ::before (z-index:0), dưới mọi chữ */
 .snowflakes{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
-.sf{position:absolute;color:rgba(186,230,253,0.55);width:var(--sf-size,1rem);height:var(--sf-size,1rem);animation:fall linear infinite;opacity:0;will-change:transform,opacity;filter:blur(0.3px);}
+.sf{position:absolute;color:rgba(255,255,255,0.85);width:var(--sf-size,1rem);height:var(--sf-size,1rem);animation:fall linear infinite;opacity:0;will-change:transform,opacity;}
 .sf>svg{width:100%;height:100%;display:block;}
 @keyframes fall{
   0%{transform:translate(0,-30px) rotate(0deg);opacity:0;}
