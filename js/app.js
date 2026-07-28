@@ -58,8 +58,8 @@ function showTab(id,btn){
 // ────────────────────────────────────────────
 // TOGGLE PINYIN (ẩn/hiện phiên âm trong section)
 // ────────────────────────────────────────────
-// state riêng cho mỗi section (lưu vào dataset để tồn tại qua re-render)
-const PY_TOGGLES = { vocab: true, convo: true };
+// state riêng cho mỗi section (mặc định ẨN pinyin để người học tự đọc)
+const PY_TOGGLES = { vocab: false, convo: false };
 
 function togglePinyin(sectionId, btn) {
   PY_TOGGLES[sectionId] = !PY_TOGGLES[sectionId];
