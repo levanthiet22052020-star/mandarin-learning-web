@@ -37,7 +37,7 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .site-header>*{position:relative;z-index:2;}
 .site-header>.snowflakes{z-index:1;}
 .snowflakes{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
-.sf{position:absolute;color:rgba(255,255,255,0.7);width:var(--sf-size,1rem);height:var(--sf-size,1rem);animation:fall linear infinite;opacity:0;will-change:transform,opacity;}
+.sf{position:absolute;color:rgba(186,230,253,0.55);width:var(--sf-size,1rem);height:var(--sf-size,1rem);animation:fall linear infinite;opacity:0;will-change:transform,opacity;filter:blur(0.3px);}
 .sf>svg{width:100%;height:100%;display:block;}
 @keyframes fall{
   0%{transform:translate(0,-30px) rotate(0deg);opacity:0;}
@@ -46,8 +46,8 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
   100%{transform:translate(var(--sf-drift,0),110vh) rotate(360deg);opacity:0;}
 }
 .header-badge{display:inline-block;background:rgba(14,165,233,0.25);border:1px solid rgba(14,165,233,0.4);color:#7dd3fc;font-size:1rem;letter-spacing:2px;text-transform:uppercase;padding:7px 20px;border-radius:20px;margin-bottom:18px;}
-.header-zh{font-family:var(--font-zh);font-size:4.2rem;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;position:relative;}
-.header-py{color:#93c5fd;font-size:1.7rem;letter-spacing:2px;margin-top:12px;}
+.header-zh{font-family:var(--font-zh);font-size:4.2rem;font-weight:900;color:#fff;letter-spacing:4px;line-height:1;position:relative;text-shadow:0 2px 12px rgba(0,0,0,0.55),0 0 30px rgba(37,99,235,0.4);}
+.header-py{color:#bfdbfe;font-size:1.7rem;letter-spacing:2px;margin-top:12px;text-shadow:0 1px 8px rgba(0,0,0,0.5);}
 .header-vn{color:rgba(255,255,255,0.5);font-size:1.35rem;margin-top:8px;}
 .header-meta{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;}
 .h-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:1.1rem;padding:8px 22px;border-radius:20px;}
