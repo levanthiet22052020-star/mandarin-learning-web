@@ -693,13 +693,68 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Fill tất cả icon placeholder [data-icon="name"] bằng SVG
   renderIcons();
   // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
-  await loadDataFromApi();
+  const online = await loadDataFromApi();
   // Chọn bài học theo URL (?lesson=ID) hoặc bài đầu
   pickLesson();
   syncLessonUrl();
   renderLessonNav();
   await buildAll();
+  // Bật auto-reload nếu API online
+  if (online) startAutoReload();
 });
+
+// ────────────────────────────────────────────
+// AUTO-RELOAD (poll nhẹ 30s, reload khi admin sửa nội dung)
+// ────────────────────────────────────────────
+const VERSION_KEY = 'mlw_lastVersion';
+const POLL_INTERVAL = 30000; // 30 giây
+let _reloadArmed = false;
+
+async function startAutoReload() {
+  // Lần đầu: lấy version hiện tại làm chuẩn (không reload)
+  try {
+    const r = await fetch(API_BASE + '/api/_version', { cache: 'no-store' });
+    if (r.ok) {
+      const v = (await r.json()).version || 0;
+      localStorage.setItem(VERSION_KEY, String(v));
+    }
+  } catch (_) {}
+  // Poll định kỳ
+  setInterval(checkVersion, POLL_INTERVAL);
+  // Cũng check khi quay lại tab (visibilitychange) để update nhanh
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !_reloadArmed) checkVersion();
+  });
+}
+
+async function checkVersion() {
+  if (_reloadArmed) return;
+  try {
+    const r = await fetch(API_BASE + '/api/_version', { cache: 'no-store' });
+    if (!r.ok) return;
+    const v = (await r.json()).version || 0;
+    const last = Number(localStorage.getItem(VERSION_KEY) || 0);
+    if (v && v !== last) {
+      // Có thay đổi → chuẩn bị reload
+      localStorage.setItem(VERSION_KEY, String(v));
+      _reloadArmed = true;
+      showReloadToast();
+      setTimeout(() => location.reload(), 2000);
+    }
+  } catch (_) {
+    // API lỗi (cold start...) → im lặng, thử lại lần sau
+  }
+}
+
+// Hiện thông báo nhỏ "đang tải lại" ở góc màn hình
+function showReloadToast() {
+  const t = document.createElement('div');
+  t.id = 'auto-reload-toast';
+  t.innerHTML = '🔄 Nội dung vừa được cập nhật, đang tải lại trang...';
+  document.body.appendChild(t);
+  // Hiệu ứng hiện
+  requestAnimationFrame(() => t.classList.add('show'));
+}
 
 /* Fill icon vào các element có data-icon */
 function renderIcons() {
