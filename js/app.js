@@ -1,6 +1,21 @@
 /* ============================================
-   HSK Bài 12 · APP LOGIC
+   HSK Web · APP LOGIC (hỗ trợ nhiều bài học)
+   Mỗi bài = 1 tiêu đề (lessons[i]) + nội dung con.
+   Học viên vào link ?lesson=ID → mở bài đó luôn.
    ============================================ */
+
+// ────────────────────────────────────────────
+// STATE: bài học hiện tại
+// ────────────────────────────────────────────
+let currentLesson = null;   // object lesson đang hiển thị
+let currentLessonIdx = 0;   // vị trí trong lessonsData
+
+// Lọc nội dung theo bài hiện tại (dựa vào field lessonId)
+function byLesson(arr){
+  if(!Array.isArray(arr)) return [];
+  if(!currentLesson) return arr;
+  return arr.filter(x => String(x.lessonId) === String(currentLesson.id));
+}
 
 // ────────────────────────────────────────────
 // DATA LOADER (Async — load từ API, fallback về data.js)
@@ -10,20 +25,18 @@ async function loadDataFromApi() {
     const res = await fetch(API_BASE + '/api/_export/all', { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const all = await res.json();
-    if (all && Array.isArray(all.vocab) && all.vocab.length) {
+    if (all && all.lessons && Array.isArray(all.lessons) && all.lessons.length) {
       // Ghi đè biến toàn cục từ data.js
-      vocabData = all.vocab;
-      wuData = all.warmup;
-      dialogData = all.dialogs;
-      fillData = all.fill;
-      sortData = all.sort;
-      matchData = all.match;
-      mcData = all.mc;
-      convoData = all.convo;
-      if (Array.isArray(all.grammar)) grammarData = all.grammar;
-      // meta: API trả object đơn (exportJs) hoặc mảng — chuẩn hóa về object
-      if (Array.isArray(all.meta)) metaData = all.meta[0] || metaData;
-      else if (all.meta && typeof all.meta === 'object') metaData = all.meta;
+      lessonsData = all.lessons;
+      vocabData = all.vocab || [];
+      wuData = all.warmup || [];
+      dialogData = all.dialogs || [];
+      fillData = all.fill || [];
+      sortData = all.sort || [];
+      matchData = all.match || [];
+      mcData = all.mc || [];
+      convoData = all.convo || [];
+      grammarData = all.grammar || [];
       console.info('[APP] Đã load data từ API:', API_BASE);
       return true;
     }
@@ -31,6 +44,60 @@ async function loadDataFromApi() {
     console.warn('[APP] API không khả dụng, dùng data.js local:', e.message);
   }
   return false;
+}
+
+// ────────────────────────────────────────────
+// LESSON SELECTOR (chọn bài theo URL, hỗ trợ share link)
+// ────────────────────────────────────────────
+function pickLesson() {
+  // Ưu tiên ?lesson=ID trên URL (giáo viên gửi link cụ thể)
+  const u = new URL(location.href);
+  const qid = u.searchParams.get('lesson');
+  let idx = -1;
+  if (qid) idx = lessonsData.findIndex(l => String(l.id) === String(qid));
+  // Không có / không hợp lệ → bài đầu tiên
+  if (idx === -1) idx = 0;
+  currentLessonIdx = idx;
+  currentLesson = lessonsData[idx] || null;
+}
+
+// Cập nhật URL để shareable (không reload)
+function syncLessonUrl() {
+  if (!currentLesson) return;
+  const u = new URL(location.href);
+  u.searchParams.set('lesson', currentLesson.id);
+  history.replaceState(null, '', u);
+}
+
+// Chuyển sang bài khác (bấm nút trước/sau) → re-render toàn bộ
+function gotoLesson(idx) {
+  if (idx < 0 || idx >= lessonsData.length) return;
+  currentLessonIdx = idx;
+  currentLesson = lessonsData[idx];
+  syncLessonUrl();
+  renderLessonNav();
+  buildAll();
+  // Cuộn lên đầu
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Về tab đầu (Khởi động)
+  const firstTab = document.querySelector('.tab-btn');
+  if (firstTab) showTab('warmup', firstTab);
+}
+function prevLesson(){ gotoLesson(currentLessonIdx - 1); }
+function nextLesson(){ gotoLesson(currentLessonIdx + 1); }
+
+// Render thanh điều hướng bài học (nút trước/sau + đếm)
+function renderLessonNav() {
+  const nav = document.getElementById('lesson-nav');
+  if (!nav) return;
+  if (!lessonsData || lessonsData.length <= 1) { nav.style.display = 'none'; return; }
+  nav.style.display = '';
+  const total = lessonsData.length;
+  document.getElementById('lesson-pos').textContent = (currentLessonIdx + 1) + ' / ' + total;
+  const prevBtn = document.getElementById('lesson-prev');
+  const nextBtn = document.getElementById('lesson-next');
+  if (prevBtn) prevBtn.style.visibility = currentLessonIdx > 0 ? '' : 'hidden';
+  if (nextBtn) nextBtn.style.visibility = currentLessonIdx < total - 1 ? '' : 'hidden';
 }
 
 // ────────────────────────────────────────────
@@ -53,10 +120,10 @@ function makeSnow(){
 }
 
 // ────────────────────────────────────────────
-// HEADER (Tiêu đề bài học — render từ metaData)
+// HEADER (Tiêu đề bài học — render từ currentLesson)
 // ────────────────────────────────────────────
 function buildHeader(){
-  const m = (typeof metaData !== 'undefined' && metaData) ? metaData : null;
+  const m = currentLesson;
   if(!m) return;
   // Tiêu đề trang
   if(m.zh) document.title = 'HSK · ' + (m.badge||'') + ' · ' + m.zh;
@@ -66,15 +133,19 @@ function buildHeader(){
   set('hdr-py', m.py);
   set('hdr-vn', m.vn);
   const meta = document.getElementById('hdr-meta');
-  if(meta && Array.isArray(m.chips) && m.chips.length){
-    meta.innerHTML = m.chips.map(c =>
-      `<span class="h-chip"><i class="ic" data-icon="${c.icon||'book'}"></i> ${c.text||''}</span>`
-    ).join('');
-    // Render icon vừa inject
-    meta.querySelectorAll('[data-icon]').forEach(el => {
-      const name = el.getAttribute('data-icon');
-      if (Icon[name]) el.innerHTML = Icon[name];
-    });
+  if(meta){
+    if(Array.isArray(m.chips) && m.chips.length){
+      meta.innerHTML = m.chips.map(c =>
+        `<span class="h-chip"><i class="ic" data-icon="${c.icon||'book'}"></i> ${c.text||''}</span>`
+      ).join('');
+      // Render icon vừa inject
+      meta.querySelectorAll('[data-icon]').forEach(el => {
+        const name = el.getAttribute('data-icon');
+        if (Icon[name]) el.innerHTML = Icon[name];
+      });
+    } else {
+      meta.innerHTML = '';
+    }
   }
 }
 
@@ -95,7 +166,7 @@ function cellHtml(cell){
 function buildGrammar(){
   const wrap = document.getElementById('grammar-wrap');
   if(!wrap) return;
-  const data = (typeof grammarData !== 'undefined') ? grammarData : [];
+  const data = byLesson((typeof grammarData !== 'undefined') ? grammarData : []);
   if(!data.length){ wrap.innerHTML=''; return; }
   wrap.innerHTML = data.map((g, idx) => {
     const num = g.num || (idx+1);
@@ -160,9 +231,10 @@ function buildWarmup(){
   const grid=document.getElementById('wu-grid');
   const opts=document.getElementById('wu-opts');
   grid.innerHTML='';opts.innerHTML='';
+  const items = byLesson(wuData);
+  if(!items.length){ return; }
   // Shuffle cards
-  const shuffled=[...wuData].sort(()=>Math.random()-0.5);
-  const letters=['A','B','C','D','E','F'];
+  const shuffled=[...items].sort(()=>Math.random()-0.5);
 
   shuffled.forEach((w)=>{
     const d=document.createElement('div');
@@ -171,10 +243,10 @@ function buildWarmup(){
     d.onclick=()=>selectWuCard(w.letter,d);
     grid.appendChild(d);
   });
-  // Options = letters A-F shuffled
-  const optLetters=[...letters].sort(()=>Math.random()-0.5);
+  // Options = letters shuffled
+  const optLetters=shuffled.map(w=>w.letter).sort(()=>Math.random()-0.5);
   optLetters.forEach(l=>{
-    const w=wuData.find(x=>x.letter===l);
+    const w=items.find(x=>x.letter===l);
     const btn=document.createElement('button');
     btn.className='wu-opt';btn.id='wuopt_'+l;
     btn.textContent=l+'. '+w.label;
@@ -233,7 +305,10 @@ const posStyle={
 function buildVocab(){
   const g=document.getElementById('vocab-grid');
   g.innerHTML='';
-  vocabData.forEach(v=>{
+  const items = byLesson(vocabData);
+  const badge = document.getElementById('vocab-count-badge');
+  if(badge) badge.textContent = items.length + ' từ';
+  items.forEach(v=>{
     const d=document.createElement('div');
     d.className='vocab-card';d.dataset.lesson=v.lesson;
     // Bên trái: số thứ tự + emoji + chữ Hán + pinyin + nghĩa
@@ -273,9 +348,18 @@ function filterVocab(lesson,btn){
 // ────────────────────────────────────────────
 // FLASHCARD (Thẻ nhớ)
 // ────────────────────────────────────────────
-let fIdx=0,fOrder=[...Array(24).keys()],fFlip=false;
+let fIdx=0,fOrder=[],fFlip=false;
+// Khởi tạo fOrder theo vocab bài hiện tại
+function initFlash(){
+  const items = byLesson(vocabData);
+  fOrder=[...Array(items.length).keys()];
+  fIdx=0;
+}
 function updateFlash(){
-  const v=vocabData[fOrder[fIdx]];
+  if(!fOrder.length){ return; }
+  const items = byLesson(vocabData);
+  const v=items[fOrder[fIdx]];
+  if(!v) return;
   document.getElementById('ff-em').innerHTML=vocabIcon(v);
   document.getElementById('ff-zh').textContent=v.zh;
   document.getElementById('ff-py').textContent=v.py;
@@ -287,8 +371,8 @@ function updateFlash(){
   fFlip=false;
 }
 function flipFlash(){fFlip=!fFlip;document.getElementById('flash-card').classList.toggle('flipped',fFlip);}
-function flashNext(){fIdx=(fIdx+1)%fOrder.length;updateFlash();}
-function flashPrev(){fIdx=(fIdx-1+fOrder.length)%fOrder.length;updateFlash();}
+function flashNext(){if(fOrder.length)fIdx=(fIdx+1)%fOrder.length;updateFlash();}
+function flashPrev(){if(fOrder.length)fIdx=(fIdx-1+fOrder.length)%fOrder.length;updateFlash();}
 function shuffleFlash(){fOrder.sort(()=>Math.random()-0.5);fIdx=0;updateFlash();}
 
 // ────────────────────────────────────────────
@@ -297,7 +381,16 @@ function shuffleFlash(){fOrder.sort(()=>Math.random()-0.5);fIdx=0;updateFlash();
 const spColors=[['sp1','bub1'],['sp2','bub2'],['sp3','bub3']];
 function buildDialogs(){
   const w=document.getElementById('dlg-wrap');
-  dialogData.forEach((d,di)=>{
+  w.innerHTML='';
+  const items = byLesson(dialogData);
+  // Rebuild tabs hội thoại động
+  const tabsEl = document.getElementById('dlg-tabs');
+  if(tabsEl){
+    tabsEl.innerHTML = items.map((d,i) =>
+      `<button class="dlg-tb${i===0?' active':''}" onclick="showDlg(${i},this)">${i+1} · ${d.scene||('Đoạn '+(i+1))}</button>`
+    ).join('');
+  }
+  items.forEach((d,di)=>{
     const div=document.createElement('div');
     div.className='dlg-card'+(di===0?' active':'');
     div.id='dlg'+di;
@@ -329,7 +422,9 @@ function showDlg(i,btn){
 // ────────────────────────────────────────────
 function buildFill(){
   const l=document.getElementById('fill-list');
-  fillData.forEach((q,i)=>{
+  l.innerHTML='';
+  const items = byLesson(fillData);
+  items.forEach((q,i)=>{
     l.innerHTML+=`<div class="quiz-card" id="fq${i}">
       <div class="q-text"><span class="q-num">${i+1}</span>
         <span>${q.pre}</span>
@@ -343,7 +438,8 @@ function buildFill(){
 }
 function checkFill(){
   let ok=0;
-  fillData.forEach((q,i)=>{
+  const items = byLesson(fillData);
+  items.forEach((q,i)=>{
     const inp=document.getElementById('fi'+i),card=document.getElementById('fq'+i),fb=document.getElementById('ff'+i);
     const v=inp.value.trim().replace(/\s+/g,''),a=q.ans.replace(/\s+/g,'');
     const c=v===a;
@@ -353,16 +449,20 @@ function checkFill(){
     fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.ans+'」— '+q.exp;
     if(c)ok++;
   });
-  const pct=Math.round(ok/fillData.length*100);
+  const total = items.length;
+  const pct=total?Math.round(ok/total*100):0;
   const sb=document.getElementById('fill-score');sb.style.display='flex';
-  document.getElementById('fill-sn').textContent=ok+'/'+fillData.length;
+  document.getElementById('fill-sn').textContent=ok+'/'+total;
   document.getElementById('fill-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo!':pct>=70?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Thử lại nhé!';
   document.getElementById('fill-prog').style.width=pct+'%';
 }
 function resetFill(){
-  fillData.forEach((_,i)=>{
-    document.getElementById('fi'+i).value='';
-    document.getElementById('fi'+i).className='q-inp';
+  const items = byLesson(fillData);
+  items.forEach((_,i)=>{
+    const inp=document.getElementById('fi'+i);
+    if(!inp) return;
+    inp.value='';
+    inp.className='q-inp';
     document.getElementById('fq'+i).className='quiz-card';
     document.getElementById('ff'+i).className='q-fb';
   });
@@ -376,7 +476,10 @@ function resetFill(){
 let sortState=[];
 function buildSort(){
   const l=document.getElementById('sort-list');
-  sortData.forEach((s,i)=>{
+  l.innerHTML='';
+  sortState=[];
+  const items = byLesson(sortData);
+  items.forEach((s,i)=>{
     const sh=[...s.words].sort(()=>Math.random()-0.5);
     sortState[i]={placed:[],words:sh};
     const chips=sh.map((w,j)=>`<span class="w-chip" id="wc${i}_${j}" onclick="placeW(${i},${j},'${w}')">${w}</span>`).join('');
@@ -406,18 +509,21 @@ function placeW(si,wi,word){
 }
 function checkSort(){
   let ok=0;
-  sortData.forEach((s,i)=>{
-    const placed=sortState[i].placed.map(p=>p.word).join('');
+  const items = byLesson(sortData);
+  items.forEach((s,i)=>{
+    const placed=(sortState[i]&&sortState[i].placed||[]).map(p=>p.word).join('');
     const c=placed===s.ans;
     const az=document.getElementById('az'+i),fb=document.getElementById('sf'+i);
+    if(!az) return;
     az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
     fb.className='q-fb '+(c?'ok':'err');
     fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+s.ans+'」';
     if(c)ok++;
   });
-  const pct=Math.round(ok/sortData.length*100);
+  const total = items.length;
+  const pct=total?Math.round(ok/total*100):0;
   const sb=document.getElementById('sort-score');sb.style.display='flex';
-  document.getElementById('sort-sn').textContent=ok+'/'+sortData.length;
+  document.getElementById('sort-sn').textContent=ok+'/'+total;
   document.getElementById('sort-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':pct>=60?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!';
 }
 function resetSort(){
@@ -432,8 +538,9 @@ function resetSort(){
 let mSel=null,mDone=new Set();
 function buildMatch(){
   const lEl=document.getElementById('m-left'),rEl=document.getElementById('m-right');
-  const rOrder=[...Array(matchData.length).keys()].sort(()=>Math.random()-0.5);
-  matchData.forEach((p,i)=>{
+  const items = byLesson(matchData);
+  const rOrder=[...Array(items.length).keys()].sort(()=>Math.random()-0.5);
+  items.forEach((p,i)=>{
     const d=document.createElement('div');
     d.className='m-item';d.id='ml'+i;
     d.textContent=p.left;d.onclick=()=>mClickL(i);
@@ -442,7 +549,7 @@ function buildMatch(){
   rOrder.forEach(ri=>{
     const d=document.createElement('div');
     d.className='m-item';d.id='mr'+ri;
-    d.textContent=matchData[ri].right;d.onclick=()=>mClickR(ri);
+    d.textContent=items[ri].right;d.onclick=()=>mClickR(ri);
     rEl.appendChild(d);
   });
 }
@@ -453,16 +560,17 @@ function mClickL(i){
   document.getElementById('m-fb').textContent='';
 }
 function mClickR(i){
+  const items = byLesson(matchData);
   if(mSel===null){document.getElementById('m-fb').innerHTML='<span style="color:var(--warm)">← Chọn vế trái trước</span>';return;}
   if(mDone.has('R'+i))return;
-  const c=matchData[mSel].ri===i;
+  const c=items[mSel] && items[mSel].ri===i;
   if(c){
     document.getElementById('ml'+mSel).classList.remove('sel');
     document.getElementById('ml'+mSel).classList.add('m-ok');
     document.getElementById('mr'+i).classList.add('m-ok');
     mDone.add('L'+mSel);mDone.add('R'+i);
     document.getElementById('m-fb').innerHTML='<span style="color:var(--green)">'+Icon.check+' Đúng rồi!</span>';
-    if(mDone.size===matchData.length*2)setTimeout(()=>document.getElementById('m-fb').innerHTML='<span style="color:var(--sky-d);font-weight:700">🎉 Hoàn thành! Xuất sắc!</span>',300);
+    if(mDone.size===items.length*2)setTimeout(()=>document.getElementById('m-fb').innerHTML='<span style="color:var(--sky-d);font-weight:700">🎉 Hoàn thành! Xuất sắc!</span>',300);
   } else {
     document.getElementById('ml'+mSel).classList.remove('sel');
     const re=document.getElementById('mr'+i);
@@ -482,10 +590,13 @@ function resetMatch(){
 // ────────────────────────────────────────────
 // MULTIPLE CHOICE (Trắc nghiệm)
 // ────────────────────────────────────────────
-let mcAns=Array(mcData.length).fill(false);
+let mcAns=[];
 function buildMC(){
   const l=document.getElementById('mc-list');
-  mcData.forEach((q,i)=>{
+  l.innerHTML='';
+  const items = byLesson(mcData);
+  mcAns = Array(items.length).fill(false);
+  items.forEach((q,i)=>{
     const opts=q.opts.map((o,j)=>`<button class="q-opt" id="mo${i}_${j}" onclick="checkMC(${i},${j})">${o}</button>`).join('');
     l.innerHTML+=`<div class="quiz-card" id="mcq${i}">
       <div class="q-text"><span class="q-num">${i+1}</span>${q.q}</div>
@@ -495,23 +606,28 @@ function buildMC(){
   });
 }
 function checkMC(qi,chosen){
+  const items = byLesson(mcData);
   if(mcAns[qi])return;mcAns[qi]=true;
-  const q=mcData[qi],c=chosen===q.ans;
+  const q=items[qi];
+  if(!q) return;
+  const c=chosen===q.ans;
   const fb=document.getElementById('mf'+qi);
   q.opts.forEach((_,j)=>{
     const b=document.getElementById('mo'+qi+'_'+j);
+    if(!b) return;
     b.style.pointerEvents='none';
     if(j===q.ans)b.classList.add('show-ok');
     else if(j===chosen&&!c)b.classList.add('sel-err');
   });
   fb.className='q-fb '+(c?'ok':'err');
   fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.opts[q.ans]+'」';
+  const total = items.length;
   const done=mcAns.filter(Boolean).length;
-  let okC=0;mcData.forEach((_,i)=>{if(mcAns[i]&&document.getElementById('mf'+i).classList.contains('ok'))okC++;});
+  let okC=0;mcAns.forEach((v,i)=>{if(v&&document.getElementById('mf'+i)&&document.getElementById('mf'+i).classList.contains('ok'))okC++;});
   const sb=document.getElementById('mc-score');sb.style.display='flex';
   document.getElementById('mc-sn').textContent=okC+'/'+done;
-  document.getElementById('mc-sm').innerHTML=done===mcData.length?(okC>=10?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':okC>=8?'<i class="ic ic-sm">'+Icon.thumb+'</i> Giỏi lắm!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!'):'Đã trả lời '+done+'/'+mcData.length+' câu';
-  document.getElementById('mc-prog').style.width=(done/mcData.length*100)+'%';
+  document.getElementById('mc-sm').innerHTML=done===total?(okC>=10?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':okC>=Math.ceil(total*0.7)?'<i class="ic ic-sm">'+Icon.thumb+'</i> Giỏi lắm!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!'):'Đã trả lời '+done+'/'+total+' câu';
+  document.getElementById('mc-prog').style.width=(done/total*100)+'%';
 }
 
 // ────────────────────────────────────────────
@@ -519,7 +635,9 @@ function checkMC(qi,chosen){
 // ────────────────────────────────────────────
 function buildConvo(){
   const w=document.getElementById('convo-wrap');
-  convoData.forEach((c,ci)=>{
+  w.innerHTML='';
+  const items = byLesson(convoData);
+  items.forEach((c,ci)=>{
     let h=`<div class="convo-box">
       <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;"><i class="ic ic-sm">${Icon.mic}</i> ${c.title}</div>`;
     c.pairs.forEach((p,pi)=>{
@@ -560,6 +678,7 @@ async function buildAll() {
   buildHeader();
   buildWarmup();
   buildVocab();
+  initFlash();
   updateFlash();
   buildGrammar();
   buildDialogs();
@@ -575,6 +694,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   renderIcons();
   // Load data từ API trước khi render (fallback về data.js nếu API lỗi)
   await loadDataFromApi();
+  // Chọn bài học theo URL (?lesson=ID) hoặc bài đầu
+  pickLesson();
+  syncLessonUrl();
+  renderLessonNav();
   await buildAll();
 });
 

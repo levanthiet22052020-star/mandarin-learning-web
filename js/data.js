@@ -6,55 +6,55 @@
 // Danh sách từ vựng (24 từ)
 var vocabData = [
   // Bài 1
-  {n:1,zh:'天气',py:'tiānqì',pos:'Danh từ',vn:'thời tiết',em:'🌤️',lesson:1,
+  {lessonId:"12",n:1,zh:'天气',py:'tiānqì',pos:'Danh từ',vn:'thời tiết',em:'🌤️',lesson:1,
    ex_zh:'今天天气怎么样？',ex_py:'Jīntiān tiānqì zěnmeyàng?',ex_vn:'Hôm nay thời tiết thế nào?'},
-  {n:2,zh:'这里',py:'zhèlǐ',pos:'Đại từ',vn:'ở đây, nơi này',em:'📍',lesson:1,
+  {lessonId:"12",n:2,zh:'这里',py:'zhèlǐ',pos:'Đại từ',vn:'ở đây, nơi này',em:'📍',lesson:1,
    ex_zh:'这里的天气不太好。',ex_py:'Zhèlǐ de tiānqì bú tài hǎo.',ex_vn:'Thời tiết ở đây không tốt lắm.'},
-  {n:3,zh:'天',py:'tiān',pos:'Danh từ',vn:'trời; ngày',em:'☀️',lesson:1,
+  {lessonId:"12",n:3,zh:'天',py:'tiān',pos:'Danh từ',vn:'trời; ngày',em:'☀️',lesson:1,
    ex_zh:'今天天儿很好。',ex_py:'Jīntiān tiānr hěn hǎo.',ex_vn:'Hôm nay trời rất đẹp.'},
-  {n:4,zh:'下雨',py:'xià yǔ',pos:'Động từ',vn:'mưa (trời mưa)',em:'🌧️',lesson:1,
+  {lessonId:"12",n:4,zh:'下雨',py:'xià yǔ',pos:'Động từ',vn:'mưa (trời mưa)',em:'🌧️',lesson:1,
    ex_zh:'这里下雨了。',ex_py:'Zhèlǐ xià yǔ le.',ex_vn:'Ở đây mưa rồi.'},
-  {n:5,zh:'了',py:'le',pos:'Trợ từ',vn:'(chỉ thay đổi/tình huống mới)',em:'✅',lesson:1,
+  {lessonId:"12",n:5,zh:'了',py:'le',pos:'Trợ từ',vn:'(chỉ thay đổi/tình huống mới)',em:'✅',lesson:1,
    ex_zh:'他去学校了。',ex_py:'Tā qù xuéxiào le.',ex_vn:'Anh ấy đi học rồi.'},
-  {n:6,zh:'雨',py:'yǔ',pos:'Danh từ',vn:'mưa',em:'🌂',lesson:1,
+  {lessonId:"12",n:6,zh:'雨',py:'yǔ',pos:'Danh từ',vn:'mưa',em:'🌂',lesson:1,
    ex_zh:'今天有雨。',ex_py:'Jīntiān yǒu yǔ.',ex_vn:'Hôm nay có mưa.'},
-  {n:7,zh:'有点儿',py:'yǒudiǎnr',pos:'Phó từ',vn:'hơi, một chút (thường mang nghĩa tiêu cực)',em:'🌡️',lesson:1,
+  {lessonId:"12",n:7,zh:'有点儿',py:'yǒudiǎnr',pos:'Phó từ',vn:'hơi, một chút (thường mang nghĩa tiêu cực)',em:'🌡️',lesson:1,
    ex_zh:'今天有点儿冷。',ex_py:'Jīntiān yǒudiǎnr lěng.',ex_vn:'Hôm nay hơi lạnh.'},
-  {n:8,zh:'觉得',py:'juéde',pos:'Động từ',vn:'cảm thấy, cho rằng',em:'💭',lesson:1,
+  {lessonId:"12",n:8,zh:'觉得',py:'juéde',pos:'Động từ',vn:'cảm thấy, cho rằng',em:'💭',lesson:1,
    ex_zh:'我觉得这个菜很好吃。',ex_py:'Wǒ juéde zhège cài hěn hǎochī.',ex_vn:'Tôi cảm thấy món này rất ngon.'},
-  {n:9,zh:'冷',py:'lěng',pos:'Tính từ',vn:'lạnh',em:'🥶',lesson:1,
+  {lessonId:"12",n:9,zh:'冷',py:'lěng',pos:'Tính từ',vn:'lạnh',em:'🥶',lesson:1,
    ex_zh:'今天太冷了。',ex_py:'Jīntiān tài lěng le.',ex_vn:'Hôm nay lạnh quá.'},
   // Bài 2
-  {n:10,zh:'下',py:'xià',pos:'Động từ',vn:'(mưa/tuyết) rơi, xuống',em:'⬇️',lesson:2,
+  {lessonId:"12",n:10,zh:'下',py:'xià',pos:'Động từ',vn:'(mưa/tuyết) rơi, xuống',em:'⬇️',lesson:2,
    ex_zh:'外面下雪了。',ex_py:'Wàimiàn xià xuě le.',ex_vn:'Ngoài trời tuyết rơi rồi.'},
-  {n:11,zh:'雪',py:'xuě',pos:'Danh từ',vn:'tuyết',em:'❄️',lesson:2,
+  {lessonId:"12",n:11,zh:'雪',py:'xuě',pos:'Danh từ',vn:'tuyết',em:'❄️',lesson:2,
    ex_zh:'昨天下雪了。',ex_py:'Zuótiān xià xuě le.',ex_vn:'Hôm qua tuyết rơi rồi.'},
-  {n:12,zh:'来',py:'lái',pos:'Động từ',vn:'đến, tới',em:'🚶',lesson:2,
+  {lessonId:"12",n:12,zh:'来',py:'lái',pos:'Động từ',vn:'đến, tới',em:'🚶',lesson:2,
    ex_zh:'他明天来。',ex_py:'Tā míngtiān lái.',ex_vn:'Anh ấy ngày mai đến.'},
-  {n:13,zh:'公司',py:'gōngsī',pos:'Danh từ',vn:'công ty',em:'🏢',lesson:2,
+  {lessonId:"12",n:13,zh:'公司',py:'gōngsī',pos:'Danh từ',vn:'công ty',em:'🏢',lesson:2,
    ex_zh:'爸爸去公司了。',ex_py:'Bàba qù gōngsī le.',ex_vn:'Bố đi công ty rồi.'},
-  {n:14,zh:'生病',py:'shēngbìng',pos:'Động từ',vn:'bị ốm, bệnh',em:'🤒',lesson:2,
+  {lessonId:"12",n:14,zh:'生病',py:'shēngbìng',pos:'Động từ',vn:'bị ốm, bệnh',em:'🤒',lesson:2,
    ex_zh:'他生病了，没来上课。',ex_py:'Tā shēngbìng le, méi lái shàngkè.',ex_vn:'Anh ấy bị ốm rồi, không đến lớp.'},
-  {n:15,zh:'看病',py:'kànbìng',pos:'Động từ',vn:'khám bệnh (bệnh nhân đi khám)',em:'👨‍⚕️',lesson:2,
+  {lessonId:"12",n:15,zh:'看病',py:'kànbìng',pos:'Động từ',vn:'khám bệnh (bệnh nhân đi khám)',em:'👨‍⚕️',lesson:2,
    ex_zh:'他生病了，要去看病。',ex_py:'Tā shēngbìng le, yào qù kànbìng.',ex_vn:'Anh ấy ốm rồi, phải đi khám bệnh.'},
   // Bài 3
-  {n:16,zh:'病',py:'bìng',pos:'Động từ',vn:'bị bệnh, ốm',em:'😷',lesson:3,
+  {lessonId:"12",n:16,zh:'病',py:'bìng',pos:'Động từ',vn:'bị bệnh, ốm',em:'😷',lesson:3,
    ex_zh:'我病了一个星期。',ex_py:'Wǒ bìng le yí gè xīngqī.',ex_vn:'Tôi bị bệnh một tuần.'},
-  {n:17,zh:'一点儿',py:'yìdiǎnr',pos:'Số lượng từ',vn:'một chút, một ít',em:'🤏',lesson:3,
+  {lessonId:"12",n:17,zh:'一点儿',py:'yìdiǎnr',pos:'Số lượng từ',vn:'một chút, một ít',em:'🤏',lesson:3,
    ex_zh:'便宜一点儿吧！',ex_py:'Piányí yìdiǎnr ba!',ex_vn:'Rẻ hơn một chút đi!'},
-  {n:18,zh:'药',py:'yào',pos:'Danh từ',vn:'thuốc',em:'💊',lesson:3,
+  {lessonId:"12",n:18,zh:'药',py:'yào',pos:'Danh từ',vn:'thuốc',em:'💊',lesson:3,
    ex_zh:'你吃药了吗？',ex_py:'Nǐ chī yào le ma?',ex_vn:'Bạn uống thuốc chưa?'},
-  {n:19,zh:'天',py:'tiān',pos:'Lượng từ',vn:'ngày (đơn vị thời gian)',em:'📅',lesson:3,
+  {lessonId:"12",n:19,zh:'天',py:'tiān',pos:'Lượng từ',vn:'ngày (đơn vị thời gian)',em:'📅',lesson:3,
    ex_zh:'好好学习，天天向上。',ex_py:'Hǎohǎo xuéxí, tiāntiān xiàngshàng.',ex_vn:'Học hành chăm chỉ, ngày càng tiến bộ.'},
-  {n:20,zh:'回',py:'huí',pos:'Động từ',vn:'về, trở về',em:'🏠',lesson:3,
+  {lessonId:"12",n:20,zh:'回',py:'huí',pos:'Động từ',vn:'về, trở về',em:'🏠',lesson:3,
    ex_zh:'我六点回家。',ex_py:'Wǒ liù diǎn huí jiā.',ex_vn:'Tôi về nhà lúc 6 giờ.'},
-  {n:21,zh:'再',py:'zài',pos:'Phó từ',vn:'lại, sau đó mới',em:'🔄',lesson:3,
+  {lessonId:"12",n:21,zh:'再',py:'zài',pos:'Phó từ',vn:'lại, sau đó mới',em:'🔄',lesson:3,
    ex_zh:'我明天再来。',ex_py:'Wǒ míngtiān zài lái.',ex_vn:'Ngày mai tôi lại đến.'},
-  {n:22,zh:'喝',py:'hē',pos:'Động từ',vn:'uống',em:'🍵',lesson:3,
+  {lessonId:"12",n:22,zh:'喝',py:'hē',pos:'Động từ',vn:'uống',em:'🍵',lesson:3,
    ex_zh:'你想喝什么？',ex_py:'Nǐ xiǎng hē shénme?',ex_vn:'Bạn muốn uống gì?'},
-  {n:23,zh:'热',py:'rè',pos:'Tính từ',vn:'nóng, ấm',em:'🔥',lesson:3,
+  {lessonId:"12",n:23,zh:'热',py:'rè',pos:'Tính từ',vn:'nóng, ấm',em:'🔥',lesson:3,
    ex_zh:'今天有点儿热。',ex_py:'Jīntiān yǒudiǎnr rè.',ex_vn:'Hôm nay hơi nóng.'},
-  {n:24,zh:'水',py:'shuǐ',pos:'Danh từ',vn:'nước',em:'💧',lesson:3,
+  {lessonId:"12",n:24,zh:'水',py:'shuǐ',pos:'Danh từ',vn:'nước',em:'💧',lesson:3,
    ex_zh:'多喝热水。',ex_py:'Duō hē rè shuǐ.',ex_vn:'Uống nhiều nước ấm.'},
 ];
 
@@ -106,16 +106,16 @@ var dialogData = [
 
 // Dữ liệu bài tập điền từ (fill in the blank)
 var fillData = [
-  {pre:'外边正在下',blank:'雪',post:'，太冷了。',hint:'(loại kết tủa từ bầu trời)',ans:'雪',exp:'雪 = tuyết; 下雪 = tuyết rơi'},
-  {pre:'这里的天气不太好，下雨',blank:'了',post:'。',hint:'(trợ từ chỉ thay đổi)',ans:'了',exp:'了 ở cuối câu chỉ tình huống mới xuất hiện'},
-  {pre:'今天',blank:'有点儿',post:'冷，我觉得很不舒服。',hint:'(hơi, một chút)',ans:'有点儿',exp:'有点儿 + tính từ = hơi... (thường hàm ý tiêu cực)'},
-  {pre:'他',blank:'生病',post:'了，没来上课。',hint:'(bị bệnh)',ans:'生病',exp:'生病了 = bị ốm rồi'},
-  {pre:'他昨天去医院',blank:'看病',post:'了。',hint:'(đi khám bác sĩ)',ans:'看病',exp:'看病 = đi khám bệnh (bệnh nhân đi khám)'},
-  {pre:'昨天下雪了，',blank:'太',post:'冷了！',hint:'(cấu trúc cảm thán mức độ cao)',ans:'太',exp:'太...了 = ...quá! Diễn đạt mức độ rất cao'},
-  {pre:'回家后',blank:'再',post:'喝些热水。',hint:'(sau đó mới / lại)',ans:'再',exp:'再 = sau đó mới, thêm lần nữa'},
-  {pre:'医生，吃',blank:'一点儿',post:'药，今天休息半天吧。',hint:'(một ít / một chút - số lượng)',ans:'一点儿',exp:'一点儿 sau động từ chỉ số lượng nhỏ'},
-  {pre:'弟弟起床了',blank:'吗',post:'？没起床呢。',hint:'(câu nghi vấn với了)',ans:'吗',exp:'VP + 了 + 吗 = câu hỏi với 了'},
-  {pre:'今天有点儿',blank:'热',post:'，我想喝水。',hint:'(trái nghĩa với 冷)',ans:'热',exp:'热 = nóng/ấm, trái nghĩa với 冷 (lạnh)'},
+  {lessonId:"12",pre:'外边正在下',blank:'雪',post:'，太冷了。',hint:'(loại kết tủa từ bầu trời)',ans:'雪',exp:'雪 = tuyết; 下雪 = tuyết rơi'},
+  {lessonId:"12",pre:'这里的天气不太好，下雨',blank:'了',post:'。',hint:'(trợ từ chỉ thay đổi)',ans:'了',exp:'了 ở cuối câu chỉ tình huống mới xuất hiện'},
+  {lessonId:"12",pre:'今天',blank:'有点儿',post:'冷，我觉得很不舒服。',hint:'(hơi, một chút)',ans:'有点儿',exp:'有点儿 + tính từ = hơi... (thường hàm ý tiêu cực)'},
+  {lessonId:"12",pre:'他',blank:'生病',post:'了，没来上课。',hint:'(bị bệnh)',ans:'生病',exp:'生病了 = bị ốm rồi'},
+  {lessonId:"12",pre:'他昨天去医院',blank:'看病',post:'了。',hint:'(đi khám bác sĩ)',ans:'看病',exp:'看病 = đi khám bệnh (bệnh nhân đi khám)'},
+  {lessonId:"12",pre:'昨天下雪了，',blank:'太',post:'冷了！',hint:'(cấu trúc cảm thán mức độ cao)',ans:'太',exp:'太...了 = ...quá! Diễn đạt mức độ rất cao'},
+  {lessonId:"12",pre:'回家后',blank:'再',post:'喝些热水。',hint:'(sau đó mới / lại)',ans:'再',exp:'再 = sau đó mới, thêm lần nữa'},
+  {lessonId:"12",pre:'医生，吃',blank:'一点儿',post:'药，今天休息半天吧。',hint:'(một ít / một chút - số lượng)',ans:'一点儿',exp:'一点儿 sau động từ chỉ số lượng nhỏ'},
+  {lessonId:"12",pre:'弟弟起床了',blank:'吗',post:'？没起床呢。',hint:'(câu nghi vấn với了)',ans:'吗',exp:'VP + 了 + 吗 = câu hỏi với 了'},
+  {lessonId:"12",pre:'今天有点儿',blank:'热',post:'，我想喝水。',hint:'(trái nghĩa với 冷)',ans:'热',exp:'热 = nóng/ấm, trái nghĩa với 冷 (lạnh)'},
 ];
 
 // Dữ liệu bài tập sắp xếp câu (sort)
@@ -132,28 +132,28 @@ var sortData = [
 
 // Dữ liệu bài tập nối câu (match)
 var matchData = [
-  {left:'昨天下雪了，',right:'太冷了。',ri:0},
-  {left:'他生病了，',right:'没来上课。',ri:1},
-  {left:'回家后',right:'再喝些热水。',ri:2},
-  {left:'你昨天没来公司，',right:'生病了？',ri:3},
-  {left:'吃一点儿药，',right:'今天休息半天吧。',ri:4},
-  {left:'下雨了，',right:'我觉得很冷。',ri:5},
+  {lessonId:"12",left:'昨天下雪了，',right:'太冷了。',ri:0},
+  {lessonId:"12",left:'他生病了，',right:'没来上课。',ri:1},
+  {lessonId:"12",left:'回家后',right:'再喝些热水。',ri:2},
+  {lessonId:"12",left:'你昨天没来公司，',right:'生病了？',ri:3},
+  {lessonId:"12",left:'吃一点儿药，',right:'今天休息半天吧。',ri:4},
+  {lessonId:"12",left:'下雨了，',right:'我觉得很冷。',ri:5},
 ];
 
 // Dữ liệu trắc nghiệm (multiple choice)
 var mcData = [
-  {q:'昨天___雪了。（Hôm qua tuyết rơi rồi）',opts:['上','下','来','去'],ans:1},
-  {q:'今天有点儿___。（Hôm nay hơi lạnh）',opts:['热','好','冷','大'],ans:2},
-  {q:'"没来上课"是___的否定形式。（Phủ định của 来上课了）',opts:['不来上课了','没来上课了','不来上课','没来上课'],ans:3},
-  {q:'弟弟起床___吗？（Em có thức dậy chưa?）',opts:['没','了','的','着'],ans:1},
-  {q:'太___了！（Ngon quá!）',opts:['好吃','吃好','好不好','怎么样'],ans:0},
-  {q:'___一点儿药，今天休息半天吧。（Uống một chút thuốc nhé）',opts:['喝','吃','拿','用'],ans:1},
-  {q:'她___病了，要去看病。（Cô ấy bị bệnh rồi）',opts:['上','去','生','来'],ans:2},
-  {q:'回家后___喝些热水。（Về nhà xong uống thêm nước ấm）',opts:['还','再','又','也'],ans:1},
-  {q:'"有点儿冷" và "一点儿冷" — câu nào ĐÚNG?',opts:['有点儿冷','一点儿冷','两个都对','两个都错'],ans:0},
-  {q:'这里的天气___好。（Thời tiết ở đây không tốt lắm）',opts:['很不','不太','太不','没有'],ans:1},
-  {q:'今天___冷了！（Lạnh quá hôm nay!）',opts:['有点儿','很','太','一点儿'],ans:2},
-  {q:'杨同乐昨天去___看病了。',opts:['公司','学校','医院','家里'],ans:2},
+  {lessonId:"12",q:'昨天___雪了。（Hôm qua tuyết rơi rồi）',opts:['上','下','来','去'],ans:1},
+  {lessonId:"12",q:'今天有点儿___。（Hôm nay hơi lạnh）',opts:['热','好','冷','大'],ans:2},
+  {lessonId:"12",q:'"没来上课"是___的否定形式。（Phủ định của 来上课了）',opts:['不来上课了','没来上课了','不来上课','没来上课'],ans:3},
+  {lessonId:"12",q:'弟弟起床___吗？（Em có thức dậy chưa?）',opts:['没','了','的','着'],ans:1},
+  {lessonId:"12",q:'太___了！（Ngon quá!）',opts:['好吃','吃好','好不好','怎么样'],ans:0},
+  {lessonId:"12",q:'___一点儿药，今天休息半天吧。（Uống một chút thuốc nhé）',opts:['喝','吃','拿','用'],ans:1},
+  {lessonId:"12",q:'她___病了，要去看病。（Cô ấy bị bệnh rồi）',opts:['上','去','生','来'],ans:2},
+  {lessonId:"12",q:'回家后___喝些热水。（Về nhà xong uống thêm nước ấm）',opts:['还','再','又','也'],ans:1},
+  {lessonId:"12",q:'"有点儿冷" và "一点儿冷" — câu nào ĐÚNG?',opts:['有点儿冷','一点儿冷','两个都对','两个都错'],ans:0},
+  {lessonId:"12",q:'这里的天气___好。（Thời tiết ở đây không tốt lắm）',opts:['很不','不太','太不','没有'],ans:1},
+  {lessonId:"12",q:'今天___冷了！（Lạnh quá hôm nay!）',opts:['有点儿','很','太','一点儿'],ans:2},
+  {lessonId:"12",q:'杨同乐昨天去___看病了。',opts:['公司','学校','医院','家里'],ans:2},
 ];
 
 // Dữ liệu luyện hội thoại (conversation practice)
@@ -161,20 +161,20 @@ var convoData = [
   {
     title:'Hội thoại 1: Hỏi thăm thời tiết',
     pairs:[
-      {q:'今天天气怎么样？',q_py:'Jīntiān tiānqì zěnmeyàng?',q_vn:'Hôm nay thời tiết thế nào?',
+      {lessonId:"12",q:'今天天气怎么样？',q_py:'Jīntiān tiānqì zěnmeyàng?',q_vn:'Hôm nay thời tiết thế nào?',
        a:'这里的天气不太好，下雨了。',a_py:'Zhèlǐ de tiānqì bú tài hǎo, xià yǔ le.',a_vn:'Thời tiết ở đây không tốt lắm, mưa rồi.'},
-      {q:'雨大吗？',q_py:'Yǔ dà ma?',q_vn:'Mưa to không?',
+      {lessonId:"12",q:'雨大吗？',q_py:'Yǔ dà ma?',q_vn:'Mưa to không?',
        a:'有点儿大，我觉得很冷。',a_py:'Yǒudiǎnr dà, wǒ juéde hěn lěng.',a_vn:'Hơi to, tôi cảm thấy rất lạnh.'},
     ]
   },
   {
     title:'Hội thoại 3: Khám bệnh',
     pairs:[
-      {q:'医生，我病了。',q_py:'Yīshēng, wǒ bìng le.',q_vn:'Bác sĩ, tôi bị bệnh rồi.',
+      {lessonId:"12",q:'医生，我病了。',q_py:'Yīshēng, wǒ bìng le.',q_vn:'Bác sĩ, tôi bị bệnh rồi.',
        a:'我看看，你觉得怎么样？',a_py:'Wǒ kànkan, nǐ juéde zěnmeyàng?',a_vn:'Để tôi xem nào, bạn cảm thấy thế nào?'},
-      {q:'我很冷。',q_py:'Wǒ hěn lěng.',q_vn:'Tôi rất lạnh.',
+      {lessonId:"12",q:'我很冷。',q_py:'Wǒ hěn lěng.',q_vn:'Tôi rất lạnh.',
        a:'好的，吃一点儿药，今天休息半天吧。',a_py:'Hǎo de, chī yìdiǎnr yào, jīntiān xiūxi bàntiān ba.',a_vn:'Được rồi, uống một chút thuốc, hôm nay nghỉ nửa ngày nhé.'},
-      {q:'好的。',q_py:'Hǎo de.',q_vn:'Được ạ.',
+      {lessonId:"12",q:'好的。',q_py:'Hǎo de.',q_vn:'Được ạ.',
        a:'回家后再喝些热水。',a_py:'Huí jiā hòu zài hē xiē rè shuǐ.',a_vn:'Về nhà xong nhớ uống thêm nước ấm nhé.'},
     ]
   },
@@ -472,28 +472,32 @@ var grammarData = [
   }
 ];
 
-// Tiêu đề bài học (render động từ buildHeader)
-var metaData = {
-  "badge": "Bài 12",
-  "zh": "昨天下雪了",
-  "py": "Zuótiān xià xuě le",
-  "vn": "Hôm qua tuyết rơi rồi",
-  "chips": [
-    {
-      "icon": "snow",
-      "text": "Chủ đề: Thời tiết & Sức khỏe"
-    },
-    {
-      "icon": "book",
-      "text": "24 từ mới"
-    },
-    {
-      "icon": "chat",
-      "text": "3 hội thoại"
-    },
-    {
-      "icon": "compass",
-      "text": "3 điểm ngữ pháp"
-    }
-  ]
-};
+// Bài học (lessons) — mỗi bài là tiêu đề cha + nội dung con
+var lessonsData = [
+  {
+    "id": "12",
+    "num": 12,
+    "badge": "Bài 12",
+    "zh": "昨天下雪了",
+    "py": "Zuótiān xià xuě le",
+    "vn": "Hôm qua tuyết rơi rồi",
+    "chips": [
+      {
+        "icon": "snow",
+        "text": "Chủ đề: Thời tiết & Sức khỏe"
+      },
+      {
+        "icon": "book",
+        "text": "24 từ mới"
+      },
+      {
+        "icon": "chat",
+        "text": "3 hội thoại"
+      },
+      {
+        "icon": "compass",
+        "text": "3 điểm ngữ pháp"
+      }
+    ]
+  }
+];
