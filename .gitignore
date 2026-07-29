@@ -25,3 +25,6 @@ yarn-error.log*
 # Playwright test screenshots
 *-test.png
 web-test.png
+
+# ZCode agent workspace (local)
+.zcode/

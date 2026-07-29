@@ -12,16 +12,11 @@
 <!-- HEADER -->
 <header class="site-header">
   <div class="snowflakes" id="snow"></div>
-  <div class="header-badge">Bài 12</div>
-  <div class="header-zh">昨天下雪了</div>
-  <div class="header-py">Zuótiān xià xuě le</div>
-  <div class="header-vn">Hôm qua tuyết rơi rồi</div>
-  <div class="header-meta">
-    <span class="h-chip"><i class="ic" data-icon="snow"></i> Chủ đề: Thời tiết & Sức khỏe</span>
-    <span class="h-chip"><i class="ic" data-icon="book"></i> 24 từ mới</span>
-    <span class="h-chip"><i class="ic" data-icon="chat"></i> 3 hội thoại</span>
-    <span class="h-chip"><i class="ic" data-icon="compass"></i> 3 điểm ngữ pháp</span>
-  </div>
+  <div class="header-badge" id="hdr-badge">Bài 12</div>
+  <div class="header-zh" id="hdr-zh">昨天下雪了</div>
+  <div class="header-py" id="hdr-py">Zuótiān xià xuě le</div>
+  <div class="header-vn" id="hdr-vn">Hôm qua tuyết rơi rồi</div>
+  <div class="header-meta" id="hdr-meta"></div>
 </header>
 
 <!-- TABS -->
@@ -109,84 +104,7 @@
     <div class="sec-sub">Ba điểm ngữ pháp quan trọng của bài</div>
   </div>
 
-  <!-- G1 -->
-  <div class="grammar-card">
-    <div class="g-title"><span class="g-num">1</span>Câu phi chủ-vị (非主谓句)</div>
-    <div class="g-sub">Câu chỉ gồm từ hoặc cụm từ, không phân biệt chủ ngữ và vị ngữ. Thường dùng trong lời nói hàng ngày.</div>
-    <div class="g-rule">Các câu phi chủ-vị ngắn gọn, súc tích, thường dùng để miêu tả hiện tượng, cảm thán hoặc lời chào xã giao.</div>
-    <table class="g-table">
-      <thead><tr><th>Câu tiếng Trung</th><th>Phiên âm</th><th>Nghĩa tiếng Việt</th><th>Loại</th></tr></thead>
-      <tbody>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">下雨了。</td><td style="color:var(--soft);font-size:0.82rem">Xià yǔ le.</td><td style="color:var(--mid);font-size:0.85rem">Trời mưa rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">下雪了。</td><td style="color:var(--soft);font-size:0.82rem">Xià xuě le.</td><td style="color:var(--mid);font-size:0.85rem">Trời tuyết rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">上课了。</td><td style="color:var(--soft);font-size:0.82rem">Shàng kè le.</td><td style="color:var(--mid);font-size:0.85rem">Vào lớp rồi.</td><td style="font-size:0.8rem;color:var(--teal)">Hiện tượng</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">太棒了！</td><td style="color:var(--soft);font-size:0.82rem">Tài bàng le!</td><td style="color:var(--mid);font-size:0.85rem">Tuyệt vời quá!</td><td style="font-size:0.8rem;color:var(--warm)">Cảm thán</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">小心！</td><td style="color:var(--soft);font-size:0.82rem">Xiǎoxīn!</td><td style="color:var(--mid);font-size:0.85rem">Cẩn thận!</td><td style="font-size:0.8rem;color:var(--warm)">Cảm thán</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">对不起！</td><td style="color:var(--soft);font-size:0.82rem">Duìbuqǐ!</td><td style="color:var(--mid);font-size:0.85rem">Xin lỗi!</td><td style="font-size:0.8rem;color:var(--warm)">Xã giao</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--warm)">请进！</td><td style="color:var(--soft);font-size:0.82rem">Qǐng jìn!</td><td style="color:var(--mid);font-size:0.85rem">Mời vào!</td><td style="font-size:0.8rem;color:var(--warm)">Xã giao</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <!-- G2 -->
-  <div class="grammar-card">
-    <div class="g-title"><span class="g-num">2</span>Trợ từ ngữ khí 「了(1)」</div>
-    <div class="g-sub">「了」đứng cuối câu hoặc tại chỗ ngừng trong câu, diễn đạt sự thay đổi hoặc tình huống mới xuất hiện.</div>
-    <div class="g-rule">
-      <strong>Khẳng định：</strong> Chủ ngữ + VP + <strong style="color:var(--sky-d)">了</strong><br>
-      <strong>Phủ định：</strong> <strong style="color:var(--red)">没</strong> + VP （không dùng 了 ở cuối）<br>
-      <strong>Nghi vấn：</strong> Chủ ngữ + VP + <strong style="color:var(--sky-d)">了</strong> + 吗？
-    </div>
-    <table class="g-table">
-      <thead><tr><th>Khẳng định</th><th>Phủ định (没)</th><th>Nghi vấn (吗)</th></tr></thead>
-      <tbody>
-        <tr>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">下雨<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Trời mưa rồi.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没下雨。<br><span style="color:var(--soft);font-size:0.78rem">Trời không mưa.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">下雨<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Trời mưa rồi chưa?</span></td>
-        </tr>
-        <tr>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">他去学校<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Anh ấy đi học rồi.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没去上学。<br><span style="color:var(--soft);font-size:0.78rem">Chưa đi học.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">弟弟起床<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Em đã dậy chưa?</span></td>
-        </tr>
-        <tr>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">昨天下雪<span style="color:var(--green);font-weight:700">了</span>。<br><span style="color:var(--soft);font-size:0.78rem">Hôm qua tuyết rơi rồi.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--red)">没来公司。<br><span style="color:var(--soft);font-size:0.78rem">Không đến công ty.</span></td>
-          <td style="font-family:'Noto Serif SC',serif;color:var(--sky-d)">你吃饭<span style="color:var(--green);font-weight:700">了</span>吗？<br><span style="color:var(--soft);font-size:0.78rem">Bạn ăn cơm chưa?</span></td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="note"><strong>⚠️ Lưu ý：</strong> Phủ định dùng「<strong>没</strong>」, KHÔNG dùng「不了」. Cuối câu phủ định KHÔNG có「了」.</div>
-  </div>
-
-  <!-- G3 -->
-  <div class="grammar-card">
-    <div class="g-title"><span class="g-num">3</span>Cấu trúc 「太……了」</div>
-    <div class="g-sub">Diễn đạt mức độ rất cao, dùng để cảm thán (có thể là tích cực hoặc tiêu cực).</div>
-    <div class="g-rule"><strong>Cấu trúc：</strong> 太 + Tính từ / Cụm tính từ + <strong style="color:var(--sky-d)">了</strong></div>
-    <div class="formula-row">
-      <div class="fb fb-t">太</div>
-      <div class="fb fb-adj">Tính từ</div>
-      <div class="fb fb-le">了</div>
-      <div class="fb-arrow">→</div>
-      <span style="color:var(--mid);font-size:0.88rem">... quá! / ... lắm!</span>
-    </div>
-    <table class="g-table">
-      <thead><tr><th>Câu</th><th>Phiên âm</th><th>Nghĩa</th></tr></thead>
-      <tbody>
-        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--red)">冷</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài lěng le!</td><td style="color:var(--mid);font-size:0.85rem">Lạnh quá!</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">这个杯子太<span style="color:var(--red)">小</span>了。</td><td style="color:var(--soft);font-size:0.82rem">Zhège bēizi tài xiǎo le.</td><td style="color:var(--mid);font-size:0.85rem">Cái cốc này nhỏ quá.</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--warm)">棒</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài bàng le!</td><td style="color:var(--mid);font-size:0.85rem">Tuyệt vời quá!</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">今天太<span style="color:var(--warm)">高兴</span>了。</td><td style="color:var(--soft);font-size:0.82rem">Jīntiān tài gāoxìng le.</td><td style="color:var(--mid);font-size:0.85rem">Hôm nay vui quá.</td></tr>
-        <tr><td style="font-family:'Noto Serif SC',serif;color:var(--sky-d);text-align:left">太<span style="color:var(--warm)">好吃</span>了！</td><td style="color:var(--soft);font-size:0.82rem">Tài hàochi le!</td><td style="color:var(--mid);font-size:0.85rem">Ngon quá!</td></tr>
-      </tbody>
-    </table>
-    <div class="note"><strong>💡 Phân biệt 有点儿 và 一点儿：</strong><br>
-    • <strong>有点儿</strong> + Tính từ → mức độ nhỏ, thường hàm ý không tốt: 今天有点儿冷 (Hôm nay hơi lạnh)<br>
-    • Tính từ + <strong>一点儿</strong> → so sánh / yêu cầu: 便宜一点儿吧 (Rẻ hơn một chút đi)</div>
-  </div>
-</div>
+  <div id="grammar-wrap"></div>
 
 <!-- ══ HỘI THOẠI ══ -->
 <div id="dialog" class="section">

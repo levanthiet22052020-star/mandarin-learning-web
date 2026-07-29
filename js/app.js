@@ -20,6 +20,10 @@ async function loadDataFromApi() {
       matchData = all.match;
       mcData = all.mc;
       convoData = all.convo;
+      if (Array.isArray(all.grammar)) grammarData = all.grammar;
+      // meta: API trả object đơn (exportJs) hoặc mảng — chuẩn hóa về object
+      if (Array.isArray(all.meta)) metaData = all.meta[0] || metaData;
+      else if (all.meta && typeof all.meta === 'object') metaData = all.meta;
       console.info('[APP] Đã load data từ API:', API_BASE);
       return true;
     }
@@ -46,6 +50,91 @@ function makeSnow(){
     s.style.setProperty('--sf-drift',(Math.random()*40-20)+'px');
     c.appendChild(s);
   }
+}
+
+// ────────────────────────────────────────────
+// HEADER (Tiêu đề bài học — render từ metaData)
+// ────────────────────────────────────────────
+function buildHeader(){
+  const m = (typeof metaData !== 'undefined' && metaData) ? metaData : null;
+  if(!m) return;
+  // Tiêu đề trang
+  if(m.zh) document.title = 'HSK · ' + (m.badge||'') + ' · ' + m.zh;
+  const set = (id,val) => { const el=document.getElementById(id); if(el && val!=null) el.textContent = val; };
+  set('hdr-badge', m.badge);
+  set('hdr-zh', m.zh);
+  set('hdr-py', m.py);
+  set('hdr-vn', m.vn);
+  const meta = document.getElementById('hdr-meta');
+  if(meta && Array.isArray(m.chips) && m.chips.length){
+    meta.innerHTML = m.chips.map(c =>
+      `<span class="h-chip"><i class="ic" data-icon="${c.icon||'book'}"></i> ${c.text||''}</span>`
+    ).join('');
+    // Render icon vừa inject
+    meta.querySelectorAll('[data-icon]').forEach(el => {
+      const name = el.getAttribute('data-icon');
+      if (Icon[name]) el.innerHTML = Icon[name];
+    });
+  }
+}
+
+// ────────────────────────────────────────────
+// GRAMMAR (Ngữ pháp — render từ grammarData)
+// ────────────────────────────────────────────
+function escTxt(s){ return String(s==null?'':s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function cellHtml(cell){
+  // cell = { zh?, py?, vn?, type? } — chỉ hiển thị trường có giá trị
+  if(!cell || typeof cell!=='object') return escTxt(cell);
+  let out='';
+  if(cell.zh) out += `<div style="font-family:'Noto Serif SC',serif;font-size:1rem;color:var(--sky-d)">${escTxt(cell.zh)}</div>`;
+  if(cell.py) out += `<div style="color:var(--soft);font-size:0.82rem">${escTxt(cell.py)}</div>`;
+  if(cell.vn) out += `<div style="color:var(--mid);font-size:0.85rem">${escTxt(cell.vn)}</div>`;
+  if(cell.type) out += `<div style="font-size:0.8rem;color:var(--teal)">${escTxt(cell.type)}</div>`;
+  return out;
+}
+function buildGrammar(){
+  const wrap = document.getElementById('grammar-wrap');
+  if(!wrap) return;
+  const data = (typeof grammarData !== 'undefined') ? grammarData : [];
+  if(!data.length){ wrap.innerHTML=''; return; }
+  wrap.innerHTML = data.map((g, idx) => {
+    const num = g.num || (idx+1);
+    // rules: mảng chuỗi hoặc {label,text}
+    const ruleHtml = (g.rules||[]).map(r => {
+      if(typeof r === 'string') return escTxt(r);
+      return `<strong>${escTxt(r.label||'')}：</strong> ${escTxt(r.text||'')}`;
+    }).join('<br>');
+    // formula: mảng {cls,text} | {gloss} — chèn mũi tên → giữa các thành phần
+    const formulaHtml = (g.formula&&g.formula.length) ? (() => {
+      const joined = g.formula.map((p,i) => {
+        if(p.gloss!=null) return `<span style="color:var(--mid);font-size:0.88rem">${escTxt(p.gloss)}</span>`;
+        const next = g.formula[i+1];
+        const arr = (next && next.gloss==null) ? '<div class="fb-arrow">→</div>' : '';
+        return `<div class="fb ${p.cls||''}">${escTxt(p.text||'')}</div>${arr}`;
+      }).join('');
+      return `<div class="formula-row">${joined}</div>`;
+    })() : '';
+    // table
+    const t = g.table || {};
+    const cols = t.columns || [];
+    const rows = t.rows || [];
+    const thead = cols.length ? `<thead><tr>${cols.map(c=>`<th>${escTxt(c)}</th>`).join('')}</tr></thead>` : '';
+    const tbody = rows.length ? `<tbody>${rows.map(row =>
+      `<tr>${(row||[]).map((_,ci) => `<td>${cellHtml(row[ci])}</td>`).join('')}</tr>`
+    ).join('')}</tbody>` : '';
+    const tableHtml = (cols.length||rows.length) ? `<table class="g-table">${thead}${tbody}</table>` : '';
+    // note
+    const noteHtml = g.note ? `<div class="note">${escTxt(g.note).replace(/\n/g,'<br>')}</div>` : '';
+
+    return `<div class="grammar-card">
+      <div class="g-title"><span class="g-num">${num}</span>${escTxt(g.title||'')} ${g.titleZh?`<span style="font-family:'Noto Serif SC',serif">（${escTxt(g.titleZh)}）</span>`:''}</div>
+      <div class="g-sub">${escTxt(g.sub||'')}</div>
+      ${ruleHtml?`<div class="g-rule">${ruleHtml}</div>`:''}
+      ${formulaHtml}
+      ${tableHtml}
+      ${noteHtml}
+    </div>`;
+  }).join('');
 }
 
 // ────────────────────────────────────────────
@@ -468,9 +557,11 @@ function toggleItemPy(btn, parentClass){
 // ────────────────────────────────────────────
 async function buildAll() {
   makeSnow();
+  buildHeader();
   buildWarmup();
   buildVocab();
   updateFlash();
+  buildGrammar();
   buildDialogs();
   buildFill();
   buildSort();
