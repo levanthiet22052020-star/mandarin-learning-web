@@ -173,6 +173,16 @@ var convoData = [
   },
   {
     lessonId:"12",
+    title:'Hội thoại 2: Ở công ty',
+    pairs:[
+      {lessonId:"12",q:'昨天下雪了。',q_py:'Zuótiān xià xuě le.',q_vn:'Hôm qua tuyết rơi rồi.',
+       a:'是的，太冷了。',a_py:'Shì de, tài lěng le.',a_vn:'Đúng vậy, lạnh quá.'},
+      {lessonId:"12",q:'你昨天没来公司，生病了？',q_py:'Nǐ zuótiān méi lái gōngsī, shēngbìng le?',q_vn:'Hôm qua anh không đến công ty, bị ốm à?',
+       a:'对，我昨天去医院看病了。',a_py:'Duì, wǒ zuótiān qù yīyuàn kànbìng le.',a_vn:'Đúng, hôm qua tôi đi bệnh viện khám bệnh rồi.'},
+    ]
+  },
+  {
+    lessonId:"12",
     title:'Hội thoại 3: Khám bệnh',
     pairs:[
       {lessonId:"12",q:'医生，我病了。',q_py:'Yīshēng, wǒ bìng le.',q_vn:'Bác sĩ, tôi bị bệnh rồi.',

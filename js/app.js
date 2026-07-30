@@ -710,11 +710,11 @@ function buildConvo(){
       <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;"><i class="ic ic-sm">${Icon.mic}</i> ${c.title}</div>`;
     c.pairs.forEach((p,pi)=>{
       h+=`<div class="convo-line">
-        <div class="convo-prompt" style="color:var(--sky-d)"><i class="ic ic-sm" style="vertical-align:middle;color:var(--sky)">'+Icon.help+'</i> ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
+        <div class="convo-prompt" style="color:var(--sky-d)"><i class="ic ic-sm" style="vertical-align:middle;color:var(--sky)">${Icon.help}</i> ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
         <div class="convo-hint">${p.q_vn}</div>
         <textarea class="convo-inp" id="ci${ci}_${pi}" placeholder="Viết câu trả lời của bạn bằng tiếng Trung..."></textarea>
         <div class="convo-actions">
-          <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu <i class="ic ic-sm">'+Icon.chevron+'</i></button>
+          <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu <i class="ic ic-sm">${Icon.chevron}</i></button>
           <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'convo-line')">🔊</button>
         </div>
         <div class="convo-ans" id="ca${ci}_${pi}">
