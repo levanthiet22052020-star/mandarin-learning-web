@@ -60,17 +60,18 @@ var vocabData = [
 
 // Dữ liệu phần khởi động (warmup)
 var wuData = [
-  {img:'🌧️',label:'下雨',py:'xià yǔ',letter:'A',ans:'A'},
-  {img:'🥶',label:'冷',py:'lěng',letter:'B',ans:'B'},
-  {img:'🤒',label:'生病',py:'shēng bìng',letter:'C',ans:'C'},
-  {img:'👨‍⚕️',label:'看病',py:'kàn bìng',letter:'D',ans:'D'},
-  {img:'❄️',label:'雪',py:'xuě',letter:'E',ans:'E'},
-  {img:'💧',label:'水',py:'shuǐ',letter:'F',ans:'F'},
+  {lessonId:"12",img:'🌧️',label:'下雨',py:'xià yǔ',letter:'A',ans:'A'},
+  {lessonId:"12",img:'🥶',label:'冷',py:'lěng',letter:'B',ans:'B'},
+  {lessonId:"12",img:'🤒',label:'生病',py:'shēng bìng',letter:'C',ans:'C'},
+  {lessonId:"12",img:'👨‍⚕️',label:'看病',py:'kàn bìng',letter:'D',ans:'D'},
+  {lessonId:"12",img:'❄️',label:'雪',py:'xuě',letter:'E',ans:'E'},
+  {lessonId:"12",img:'💧',label:'水',py:'shuǐ',letter:'F',ans:'F'},
 ];
 
 // Dữ liệu hội thoại (3 đoạn)
 var dialogData = [
   {
+    lessonId:"12",
     scene:'在电话里 · Qua điện thoại',
     chars:['王一雪','王一飞'],
     lines:[
@@ -81,6 +82,7 @@ var dialogData = [
     ]
   },
   {
+    lessonId:"12",
     scene:'在公司 · Ở công ty',
     chars:['王一雪','杨同乐'],
     lines:[
@@ -91,6 +93,7 @@ var dialogData = [
     ]
   },
   {
+    lessonId:"12",
     scene:'在医院 · Ở bệnh viện',
     chars:['杨同乐','胡医生'],
     lines:[
@@ -120,14 +123,14 @@ var fillData = [
 
 // Dữ liệu bài tập sắp xếp câu (sort)
 var sortData = [
-  {words:['昨天','下雪','了'],ans:'昨天下雪了',vn:'Hôm qua tuyết rơi rồi.'},
-  {words:['我','觉得','很','冷'],ans:'我觉得很冷',vn:'Tôi cảm thấy rất lạnh.'},
-  {words:['他','生病了','没来','上课'],ans:'他生病了没来上课',vn:'Anh ấy bị ốm nên không đến lớp.'},
-  {words:['回家后','再','喝些','热水'],ans:'回家后再喝些热水',vn:'Về nhà xong uống thêm nước ấm.'},
-  {words:['今天','有点儿','冷'],ans:'今天有点儿冷',vn:'Hôm nay hơi lạnh.'},
-  {words:['吃','一点儿','药','吧'],ans:'吃一点儿药吧',vn:'Uống một chút thuốc nhé.'},
-  {words:['这里','的','天气','不太好'],ans:'这里的天气不太好',vn:'Thời tiết ở đây không tốt lắm.'},
-  {words:['太','冷','了'],ans:'太冷了',vn:'Lạnh quá!'},
+  {lessonId:"12",words:['昨天','下雪','了'],ans:'昨天下雪了',vn:'Hôm qua tuyết rơi rồi.'},
+  {lessonId:"12",words:['我','觉得','很','冷'],ans:'我觉得很冷',vn:'Tôi cảm thấy rất lạnh.'},
+  {lessonId:"12",words:['他','生病了','没来','上课'],ans:'他生病了没来上课',vn:'Anh ấy bị ốm nên không đến lớp.'},
+  {lessonId:"12",words:['回家后','再','喝些','热水'],ans:'回家后再喝些热水',vn:'Về nhà xong uống thêm nước ấm.'},
+  {lessonId:"12",words:['今天','有点儿','冷'],ans:'今天有点儿冷',vn:'Hôm nay hơi lạnh.'},
+  {lessonId:"12",words:['吃','一点儿','药','吧'],ans:'吃一点儿药吧',vn:'Uống một chút thuốc nhé.'},
+  {lessonId:"12",words:['这里','的','天气','不太好'],ans:'这里的天气不太好',vn:'Thời tiết ở đây không tốt lắm.'},
+  {lessonId:"12",words:['太','冷','了'],ans:'太冷了',vn:'Lạnh quá!'},
 ];
 
 // Dữ liệu bài tập nối câu (match)
@@ -159,6 +162,7 @@ var mcData = [
 // Dữ liệu luyện hội thoại (conversation practice)
 var convoData = [
   {
+    lessonId:"12",
     title:'Hội thoại 1: Hỏi thăm thời tiết',
     pairs:[
       {lessonId:"12",q:'今天天气怎么样？',q_py:'Jīntiān tiānqì zěnmeyàng?',q_vn:'Hôm nay thời tiết thế nào?',
@@ -168,6 +172,7 @@ var convoData = [
     ]
   },
   {
+    lessonId:"12",
     title:'Hội thoại 3: Khám bệnh',
     pairs:[
       {lessonId:"12",q:'医生，我病了。',q_py:'Yīshēng, wǒ bìng le.',q_vn:'Bác sĩ, tôi bị bệnh rồi.',
@@ -184,6 +189,7 @@ var convoData = [
 // Dữ liệu ngữ pháp (render động từ buildGrammar)
 var grammarData = [
   {
+    "lessonId": "12",
     "num": 1,
     "title": "Câu phi chủ-vị",
     "titleZh": "非主谓句",
@@ -303,6 +309,7 @@ var grammarData = [
     "note": ""
   },
   {
+    "lessonId": "12",
     "num": 2,
     "title": "Trợ từ ngữ khí",
     "titleZh": "「了(1)」",
@@ -376,6 +383,7 @@ var grammarData = [
     "note": "⚠️ Lưu ý： Phủ định dùng「没」, KHÔNG dùng「不了」. Cuối câu phủ định KHÔNG có「了」."
   },
   {
+    "lessonId": "12",
     "num": 3,
     "title": "Cấu trúc",
     "titleZh": "「太……了」",
