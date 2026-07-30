@@ -20,29 +20,50 @@ function byLesson(arr){
 // ────────────────────────────────────────────
 // DATA LOADER (Async — load từ API, fallback về data.js)
 // ────────────────────────────────────────────
+// Fetch 1 lần với timeout (Render cold-start thường treo 30s+)
+function fetchWithTimeout(url, ms) {
+  return new Promise((resolve, reject) => {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    fetch(url, { cache: 'no-store', signal: ctrl.signal })
+      .then(res => { clearTimeout(t); resolve(res); })
+      .catch(err => { clearTimeout(t); reject(err); });
+  });
+}
+
 async function loadDataFromApi() {
-  try {
-    const res = await fetch(API_BASE + '/api/_export/all', { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const all = await res.json();
-    if (all && all.lessons && Array.isArray(all.lessons) && all.lessons.length) {
-      // Ghi đè biến toàn cục từ data.js
-      lessonsData = all.lessons;
-      vocabData = all.vocab || [];
-      wuData = all.warmup || [];
-      dialogData = all.dialogs || [];
-      fillData = all.fill || [];
-      sortData = all.sort || [];
-      matchData = all.match || [];
-      mcData = all.mc || [];
-      convoData = all.convo || [];
-      grammarData = all.grammar || [];
-      console.info('[APP] Đã load data từ API:', API_BASE);
-      return true;
+  // Retry nhiều lần + timeout ngắn để chống Render cold-start (server ngủ)
+  // Tổng tối đa ~3 lần thử, mỗi lần timeout 8s
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetchWithTimeout(API_BASE + '/api/_export/all', 8000);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const all = await res.json();
+      if (all && all.lessons && Array.isArray(all.lessons) && all.lessons.length) {
+        // Ghi đè biến toàn cục từ data.js
+        lessonsData = all.lessons;
+        vocabData = all.vocab || [];
+        wuData = all.warmup || [];
+        dialogData = all.dialogs || [];
+        fillData = all.fill || [];
+        sortData = all.sort || [];
+        matchData = all.match || [];
+        mcData = all.mc || [];
+        convoData = all.convo || [];
+        grammarData = all.grammar || [];
+        console.info('[APP] Đã load data từ API (lần ' + attempt + '):', API_BASE);
+        return true;
+      }
+      throw new Error('Data không hợp lệ');
+    } catch (e) {
+      lastErr = e;
+      console.warn('[APP] Lần ' + attempt + '/3 thất bại:', e.message);
+      // Nghỉ 1s rồi thử lại (đợi Render wake up)
+      if (attempt < 3) await new Promise(r => setTimeout(r, 1000));
     }
-  } catch (e) {
-    console.warn('[APP] API không khả dụng, dùng data.js local:', e.message);
   }
+  console.warn('[APP] API không khả dụng sau 3 lần, dùng data.js local:', (lastErr||{}).message);
   return false;
 }
 
