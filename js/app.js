@@ -449,7 +449,10 @@ function buildFill(){
     l.innerHTML+=`<div class="quiz-card" id="fq${i}">
       <div class="q-text"><span class="q-num">${i+1}</span>
         <span>${q.pre}</span>
-        <input class="q-inp" id="fi${i}" type="text" placeholder="___">
+        <input class="q-inp" id="fi${i}" type="text" placeholder="___"
+               oninput="resetFillItemClass(${i})"
+               onkeydown="if(event.key==='Enter'){event.preventDefault();checkFillItem(${i});}"
+               onblur="checkFillItem(${i})">
         <span>${q.post}</span>
       </div>
       <div class="q-hint">${q.hint}</div>
@@ -457,25 +460,50 @@ function buildFill(){
     </div>`;
   });
 }
-function checkFill(){
-  let ok=0;
-  const items = byLesson(fillData);
+// Xóa trạng thái đúng/sai cũ khi user gõ lại
+function resetFillItemClass(i){
+  const inp=document.getElementById('fi'+i); if(!inp) return;
+  inp.className='q-inp';
+  const card=document.getElementById('fq'+i); if(card) card.className='quiz-card';
+  const fb=document.getElementById('ff'+i); if(fb){fb.className='q-fb';fb.innerHTML='';}
+  updateFillScore();
+}
+// Check ngay 1 câu khi hoàn thành (Enter hoặc rời ô input)
+function checkFillItem(i){
+  const items=byLesson(fillData);
+  const q=items[i]; if(!q) return;
+  const inp=document.getElementById('fi'+i); if(!inp) return;
+  if(!inp.value.trim()) return; // ô trống thì không check
+  const v=inp.value.trim().replace(/\s+/g,''),a=q.ans.replace(/\s+/g,'');
+  const c=v===a;
+  const card=document.getElementById('fq'+i),fb=document.getElementById('ff'+i);
+  card.className='quiz-card '+(c?'ok':'err');
+  inp.className='q-inp '+(c?'ok':'err');
+  fb.className='q-fb '+(c?'ok':'err');
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.ans+'」— '+q.exp;
+  updateFillScore();
+}
+// Cập nhật thanh điểm tổng hợp (tự tăng theo số câu đã check)
+function updateFillScore(){
+  const items=byLesson(fillData);
+  let ok=0,done=0;
   items.forEach((q,i)=>{
-    const inp=document.getElementById('fi'+i),card=document.getElementById('fq'+i),fb=document.getElementById('ff'+i);
-    const v=inp.value.trim().replace(/\s+/g,''),a=q.ans.replace(/\s+/g,'');
-    const c=v===a;
-    card.className='quiz-card '+(c?'ok':'err');
-    inp.className='q-inp '+(c?'ok':'err');
-    fb.className='q-fb '+(c?'ok':'err');
-    fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.ans+'」— '+q.exp;
-    if(c)ok++;
+    const card=document.getElementById('fq'+i);
+    if(!card) return;
+    if(card.classList.contains('ok')){ok++;done++;}
+    else if(card.classList.contains('err'))done++;
   });
-  const total = items.length;
-  const pct=total?Math.round(ok/total*100):0;
+  const total=items.length;
   const sb=document.getElementById('fill-score');sb.style.display='flex';
   document.getElementById('fill-sn').textContent=ok+'/'+total;
-  document.getElementById('fill-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo!':pct>=70?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Thử lại nhé!';
-  document.getElementById('fill-prog').style.width=pct+'%';
+  document.getElementById('fill-prog').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('fill-sm').innerHTML=(done===total)
+    ?(ok===total?'<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo!':ok>=Math.ceil(total*0.7)?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Thử lại nhé!')
+    :'Đã trả lời '+done+'/'+total+' câu';
+}
+function checkFill(){
+  const items = byLesson(fillData);
+  items.forEach((_,i)=>checkFillItem(i));
 }
 function resetFill(){
   const items = byLesson(fillData);
@@ -485,7 +513,7 @@ function resetFill(){
     inp.value='';
     inp.className='q-inp';
     document.getElementById('fq'+i).className='quiz-card';
-    document.getElementById('ff'+i).className='q-fb';
+    const fb=document.getElementById('ff'+i);fb.className='q-fb';fb.innerHTML='';
   });
   document.getElementById('fill-score').style.display='none';
   document.getElementById('fill-prog').style.width='0%';
@@ -524,28 +552,47 @@ function placeW(si,wi,word){
     sortState[si].placed=sortState[si].placed.filter(p=>p.wi!==wi);
     pc.remove();chip.classList.remove('used');
     document.getElementById('az'+si).classList.remove('ok-z','err-z');
-    document.getElementById('sf'+si).className='q-fb';
+    const fb=document.getElementById('sf'+si);fb.className='q-fb';fb.innerHTML='';
+    updateSortScore();
   };
   az.appendChild(pc);
+  // Đã xếp đủ hết các từ → check ngay câu này
+  const totalWords=sortState[si].words.length;
+  if(sortState[si].placed.length>=totalWords) checkSortItem(si);
 }
-function checkSort(){
-  let ok=0;
-  const items = byLesson(sortData);
-  items.forEach((s,i)=>{
-    const placed=(sortState[i]&&sortState[i].placed||[]).map(p=>p.word).join('');
-    const c=placed===s.ans;
-    const az=document.getElementById('az'+i),fb=document.getElementById('sf'+i);
+// Check ngay 1 câu khi xếp đủ từ
+function checkSortItem(i){
+  const items=byLesson(sortData);
+  const s=items[i]; if(!s) return;
+  const placed=(sortState[i]&&sortState[i].placed||[]).map(p=>p.word).join('');
+  const c=placed===s.ans;
+  const az=document.getElementById('az'+i),fb=document.getElementById('sf'+i);
+  if(!az) return;
+  az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
+  fb.className='q-fb '+(c?'ok':'err');
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+s.ans+'」';
+  updateSortScore();
+}
+// Cập nhật thanh điểm tổng hợp
+function updateSortScore(){
+  const items=byLesson(sortData);
+  let ok=0,done=0;
+  items.forEach((_,i)=>{
+    const az=document.getElementById('az'+i);
     if(!az) return;
-    az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
-    fb.className='q-fb '+(c?'ok':'err');
-    fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+s.ans+'」';
-    if(c)ok++;
+    if(az.classList.contains('ok-z')){ok++;done++;}
+    else if(az.classList.contains('err-z'))done++;
   });
-  const total = items.length;
-  const pct=total?Math.round(ok/total*100):0;
+  const total=items.length;
   const sb=document.getElementById('sort-score');sb.style.display='flex';
   document.getElementById('sort-sn').textContent=ok+'/'+total;
-  document.getElementById('sort-sm').innerHTML=pct===100?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':pct>=60?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!';
+  document.getElementById('sort-sm').innerHTML=(done===total)
+    ?(ok===total?'<i class="ic ic-sm">'+Icon.party+'</i> Xuất sắc!':ok>=Math.ceil(total*0.6)?'<i class="ic ic-sm">'+Icon.thumb+'</i> Làm tốt!':'<i class="ic ic-sm">'+Icon.muscle+'</i> Xem lại và thử lại!')
+    :'Đã trả lời '+done+'/'+total+' câu';
+}
+function checkSort(){
+  const items = byLesson(sortData);
+  items.forEach((_,i)=>checkSortItem(i));
 }
 function resetSort(){
   document.getElementById('sort-list').innerHTML='';
