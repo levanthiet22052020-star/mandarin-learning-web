@@ -79,9 +79,9 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .py-btn:hover{border-color:var(--sky);color:var(--sky);background:var(--sky-l);}
 .py-btn.active{background:var(--sky);border-color:var(--sky);color:white;}
 
-/* Pinyin mặc định ẨN — chỉ hiện khi .show-py */
-.vc-py,.vc-ex-py,.convo-ans-py{display:none;}
-.vocab-card.show-py .vc-py,
+/* Pinyin của TỪ luôn hiện; chỉ ẩn pinyin của VÍ DỤ (bật bằng nút 🔊) */
+.vc-py{display:block;}
+.vc-ex-py,.convo-ans-py{display:none;}
 .vocab-card.show-py .vc-ex-py{display:block;}
 .convo-line.show-py .convo-ans-py{display:block;}
 .divider{height:1px;background:var(--border);margin:24px 0;}
