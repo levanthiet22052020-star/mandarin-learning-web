@@ -14,7 +14,18 @@
   --font-zh:'Noto Serif SC',serif;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
-html{font-size:24px;}
+html{font-size:16px;}
+/* Responsive cho desktop / laptop (1440px và nhỏ hơn) */
+@media (max-width:1440px){
+  .main{padding:32px 40px;}
+  .site-header{padding:40px 40px 36px;}
+  .tab-btn{padding:14px 16px;font-size:.95rem;}
+  .vc-left{flex:0 0 320px;}
+}
+@media (max-width:1024px){
+  .main{padding:24px;}
+  .vc-left{flex:0 0 280px;}
+}
 body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;font-size:1.1rem;}
 
 /* ICON SYSTEM (SVG inline) */

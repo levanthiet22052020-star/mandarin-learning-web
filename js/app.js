@@ -295,10 +295,11 @@ function selectWuOpt(letter){
     optEl.classList.add('sel-ok');
     wuDone.add(wuCardSel);wuDone.add('O'+letter);
     document.getElementById('wu-fb').innerHTML='<span style="color:var(--green)">'+Icon.check+' Đúng rồi!</span>';
-    if(wuDone.size===12){
+    const wuTotal=byLesson(wuData).length;
+    if(wuDone.size===wuTotal*2){
       const sb=document.getElementById('wu-score');
       sb.style.display='flex';
-      document.getElementById('wu-score-n').textContent='6/6';
+      document.getElementById('wu-score-n').textContent=wuTotal+'/'+wuTotal;
       document.getElementById('wu-score-m').innerHTML='<i class="ic ic-sm">'+Icon.party+'</i> Hoàn hảo! Bạn đã ghép đúng tất cả!';
     }
   } else {
@@ -336,14 +337,14 @@ function buildVocab(){
     // Bên phải: câu ví dụ + nút bật pinyin riêng
     d.innerHTML=`
     <div class="vc-left">
-      <span class="vc-num">${v.n}</span>
+      <span class="vc-num">${escTxt(v.n)}</span>
       <div class="vc-em">${vocabIcon(v)}</div>
-      <div class="vc-zh">${v.zh}</div>
-      <div class="vc-py">${v.py}</div>
-      <div class="vc-vn">${v.vn}</div>
+      <div class="vc-zh">${escTxt(v.zh)}</div>
+      <div class="vc-py">${escTxt(v.py)}</div>
+      <div class="vc-vn">${escTxt(v.vn)}</div>
       <div class="vc-tags">
-        <span class="vc-pos-badge" style="${posStyle[v.pos]||''}">${v.pos}</span>
-        <span class="vc-lesson-badge">Bài ${v.lesson}</span>
+        <span class="vc-pos-badge" style="${posStyle[v.pos]||''}">${escTxt(v.pos)}</span>
+        <span class="vc-lesson-badge">Bài ${escTxt(v.lesson)}</span>
       </div>
     </div>
     <div class="vc-right">
@@ -351,9 +352,9 @@ function buildVocab(){
         <div class="vc-ex-lbl"><i class="ic ic-sm">${Icon.example}</i> Ví dụ</div>
         <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'vocab-card')">${Icon.volume}</button>
       </div>
-      <div class="vc-ex-zh">${v.ex_zh}</div>
-      <div class="vc-ex-py">${v.ex_py}</div>
-      <div class="vc-ex-vn">${v.ex_vn}</div>
+      <div class="vc-ex-zh">${escTxt(v.ex_zh)}</div>
+      <div class="vc-ex-py">${escTxt(v.ex_py)}</div>
+      <div class="vc-ex-vn">${escTxt(v.ex_vn)}</div>
     </div>`;
     g.appendChild(d);
   });
@@ -408,23 +409,24 @@ function buildDialogs(){
   const tabsEl = document.getElementById('dlg-tabs');
   if(tabsEl){
     tabsEl.innerHTML = items.map((d,i) =>
-      `<button class="dlg-tb${i===0?' active':''}" onclick="showDlg(${i},this)">${i+1} · ${d.scene||('Đoạn '+(i+1))}</button>`
+      `<button class="dlg-tb${i===0?' active':''}" onclick="showDlg(${i},this)">${i+1} · ${escTxt(d.scene||('Đoạn '+(i+1)))}</button>`
     ).join('');
   }
   items.forEach((d,di)=>{
     const div=document.createElement('div');
     div.className='dlg-card'+(di===0?' active':'');
     div.id='dlg'+di;
-    let h=`<div class="dlg-scene"><i class="ic ic-sm">${Icon.chat}</i> ${d.scene}</div>`;
+    let h=`<div class="dlg-scene"><i class="ic ic-sm">${Icon.chat}</i> ${escTxt(d.scene)}</div>`;
     d.lines.forEach(l=>{
       const isR=l.sp===1&&di<2||(l.sp===1&&di===2);
       const sc=spColors[l.sp]||spColors[0];
+      const sp=escTxt(d.chars[l.sp]).replace('王一雪','王\n一雪').replace('王一飞','王\n一飞').replace('杨同乐','杨\n同乐').replace('胡医生','胡\n医生');
       h+=`<div class="dlg-line${isR?' r':''}">
-        <div class="dlg-sp ${sc[0]}">${d.chars[l.sp].replace('王一雪','王\n一雪').replace('王一飞','王\n一飞').replace('杨同乐','杨\n同乐').replace('胡医生','胡\n医生')}</div>
+        <div class="dlg-sp ${sc[0]}">${sp}</div>
         <div class="dlg-bub ${sc[1]}">
-          <div class="dlg-zh">${l.zh}</div>
-          <div class="dlg-py">${l.py}</div>
-          <div class="dlg-vn">${l.vn}</div>
+          <div class="dlg-zh">${escTxt(l.zh)}</div>
+          <div class="dlg-py">${escTxt(l.py)}</div>
+          <div class="dlg-vn">${escTxt(l.vn)}</div>
         </div></div>`;
     });
     div.innerHTML=h;
@@ -448,14 +450,14 @@ function buildFill(){
   items.forEach((q,i)=>{
     l.innerHTML+=`<div class="quiz-card" id="fq${i}">
       <div class="q-text"><span class="q-num">${i+1}</span>
-        <span>${q.pre}</span>
+        <span>${escTxt(q.pre)}</span>
         <input class="q-inp" id="fi${i}" type="text" placeholder="___"
                oninput="resetFillItemClass(${i})"
                onkeydown="if(event.key==='Enter'){event.preventDefault();checkFillItem(${i});}"
                onblur="checkFillItem(${i})">
-        <span>${q.post}</span>
+        <span>${escTxt(q.post)}</span>
       </div>
-      <div class="q-hint">${q.hint}</div>
+      <div class="q-hint">${escTxt(q.hint)}</div>
       <div class="q-fb" id="ff${i}"></div>
     </div>`;
   });
@@ -480,7 +482,7 @@ function checkFillItem(i){
   card.className='quiz-card '+(c?'ok':'err');
   inp.className='q-inp '+(c?'ok':'err');
   fb.className='q-fb '+(c?'ok':'err');
-  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.ans+'」— '+q.exp;
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+escTxt(q.ans)+'」— '+escTxt(q.exp);
   updateFillScore();
 }
 // Cập nhật thanh điểm tổng hợp (tự tăng theo số câu đã check)
@@ -531,16 +533,19 @@ function buildSort(){
   items.forEach((s,i)=>{
     const sh=[...s.words].sort(()=>Math.random()-0.5);
     sortState[i]={placed:[],words:sh};
-    const chips=sh.map((w,j)=>`<span class="w-chip" id="wc${i}_${j}" onclick="placeW(${i},${j},'${w}')">${w}</span>`).join('');
+    const chips=sh.map((w,j)=>`<span class="w-chip" id="wc${i}_${j}" onclick="placeW(${i},${j})">${escTxt(w)}</span>`).join('');
     l.innerHTML+=`<div class="sort-q">
-      <div class="sort-lbl">Nghĩa: <strong>${s.vn}</strong></div>
+      <div class="sort-lbl">Nghĩa: <strong>${escTxt(s.vn)}</strong></div>
       <div class="word-bank" id="wb${i}">${chips}</div>
       <div class="ans-zone" id="az${i}"></div>
       <div class="q-fb" id="sf${i}"></div>
     </div>`;
   });
 }
-function placeW(si,wi,word){
+function placeW(si,wi){
+  // Lấy từ gốc từ sortState (không nhận string từ onclick → chống vỡ JS khi từ chứa dấu nháy)
+  const word=sortState[si]&&sortState[si].words[wi];
+  if(word==null) return;
   const chip=document.getElementById('wc'+si+'_'+wi);
   if(chip.classList.contains('used'))return;
   chip.classList.add('used');
@@ -570,7 +575,7 @@ function checkSortItem(i){
   if(!az) return;
   az.classList.remove('ok-z','err-z');az.classList.add(c?'ok-z':'err-z');
   fb.className='q-fb '+(c?'ok':'err');
-  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+s.ans+'」';
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+escTxt(s.ans)+'」';
   updateSortScore();
 }
 // Cập nhật thanh điểm tổng hợp
@@ -665,9 +670,9 @@ function buildMC(){
   const items = byLesson(mcData);
   mcAns = Array(items.length).fill(false);
   items.forEach((q,i)=>{
-    const opts=q.opts.map((o,j)=>`<button class="q-opt" id="mo${i}_${j}" onclick="checkMC(${i},${j})">${o}</button>`).join('');
+    const opts=q.opts.map((o,j)=>`<button class="q-opt" id="mo${i}_${j}" onclick="checkMC(${i},${j})">${escTxt(o)}</button>`).join('');
     l.innerHTML+=`<div class="quiz-card" id="mcq${i}">
-      <div class="q-text"><span class="q-num">${i+1}</span>${q.q}</div>
+      <div class="q-text"><span class="q-num">${i+1}</span>${escTxt(q.q)}</div>
       <div class="q-opts">${opts}</div>
       <div class="q-fb" id="mf${i}"></div>
     </div>`;
@@ -688,7 +693,7 @@ function checkMC(qi,chosen){
     else if(j===chosen&&!c)b.classList.add('sel-err');
   });
   fb.className='q-fb '+(c?'ok':'err');
-  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+q.opts[q.ans]+'」';
+  fb.innerHTML=c?'<i class="ic ic-sm">'+Icon.check+'</i> Đúng rồi!':'<i class="ic ic-sm">'+Icon.x+'</i> Đáp án：「'+escTxt(q.opts[q.ans])+'」';
   const total = items.length;
   const done=mcAns.filter(Boolean).length;
   let okC=0;mcAns.forEach((v,i)=>{if(v&&document.getElementById('mf'+i)&&document.getElementById('mf'+i).classList.contains('ok'))okC++;});
@@ -707,20 +712,20 @@ function buildConvo(){
   const items = byLesson(convoData);
   items.forEach((c,ci)=>{
     let h=`<div class="convo-box">
-      <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;"><i class="ic ic-sm">${Icon.mic}</i> ${c.title}</div>`;
+      <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;font-weight:700;color:var(--sky-d);margin-bottom:18px;"><i class="ic ic-sm">${Icon.mic}</i> ${escTxt(c.title)}</div>`;
     c.pairs.forEach((p,pi)=>{
       h+=`<div class="convo-line">
-        <div class="convo-prompt" style="color:var(--sky-d)"><i class="ic ic-sm" style="vertical-align:middle;color:var(--sky)">${Icon.help}</i> ${p.q} <span style="color:var(--soft);font-size:0.8rem">(${p.q_py})</span></div>
-        <div class="convo-hint">${p.q_vn}</div>
+        <div class="convo-prompt" style="color:var(--sky-d)"><i class="ic ic-sm" style="vertical-align:middle;color:var(--sky)">${Icon.help}</i> ${escTxt(p.q)} <span style="color:var(--soft);font-size:0.8rem">(${escTxt(p.q_py)})</span></div>
+        <div class="convo-hint">${escTxt(p.q_vn)}</div>
         <textarea class="convo-inp" id="ci${ci}_${pi}" placeholder="Viết câu trả lời của bạn bằng tiếng Trung..."></textarea>
         <div class="convo-actions">
           <button class="show-ans-btn" onclick="toggleAns('ca${ci}_${pi}')">Xem câu mẫu <i class="ic ic-sm">${Icon.chevron}</i></button>
           <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'convo-line')">🔊</button>
         </div>
         <div class="convo-ans" id="ca${ci}_${pi}">
-          <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;">${p.a}</div>
-          <div class="convo-ans-py">${p.a_py}</div>
-          <div class="convo-ans-vn">${p.a_vn}</div>
+          <div style="font-family:'Noto Serif SC',serif;font-size:1.05rem;">${escTxt(p.a)}</div>
+          <div class="convo-ans-py">${escTxt(p.a_py)}</div>
+          <div class="convo-ans-vn">${escTxt(p.a_vn)}</div>
         </div>
       </div>`;
     });
