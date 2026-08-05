@@ -157,6 +157,12 @@ body{font-family:'Be Vietnam Pro','Noto Sans SC',sans-serif;background:var(--bg)
 .vc-ex-zh{font-family:var(--font-zh);font-size:1.7rem;color:var(--ink);line-height:1.5;}
 .vc-ex-py{color:var(--sky);font-size:1.2rem;letter-spacing:0.4px;}
 .vc-ex-vn{color:var(--mid);font-size:1.25rem;font-style:italic;}
+/* Danh sách nhiều ví dụ */
+.vc-ex-list{display:flex;flex-direction:column;gap:14px;max-height:320px;overflow-y:auto;}
+.vc-ex-item{padding-bottom:14px;border-bottom:1px dashed rgba(0,0,0,.08);}
+.vc-ex-item:last-child{padding-bottom:0;border-bottom:none;}
+.vc-ex-n{color:var(--soft);margin-right:8px;font-weight:600;font-size:1rem;}
+.vc-ex-empty{color:var(--soft);font-style:italic;font-size:1.05rem;}
 .flip-tip{text-align:center;color:var(--soft);font-size:1.05rem;margin-bottom:20px;}
 
 /* ── FLASHCARD ── */

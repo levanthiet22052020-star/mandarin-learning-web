@@ -174,6 +174,13 @@ function buildHeader(){
 // GRAMMAR (Ngữ pháp — render từ grammarData)
 // ────────────────────────────────────────────
 function escTxt(s){ return String(s==null?'':s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+// Lấy danh sách ví dụ của 1 vocab. Ưu tiên examples[], fallback gom ex_* cũ.
+function getExamples(v){
+  if(!v) return [];
+  if(Array.isArray(v.examples) && v.examples.length) return v.examples;
+  if(v.ex_zh || v.ex_py || v.ex_vn) return [{ zh: v.ex_zh || '', py: v.ex_py || '', vn: v.ex_vn || '' }];
+  return [];
+}
 function cellHtml(cell){
   // cell = { zh?, py?, vn?, type? } — chỉ hiển thị trường có giá trị
   if(!cell || typeof cell!=='object') return escTxt(cell);
@@ -352,9 +359,16 @@ function buildVocab(){
         <div class="vc-ex-lbl"><i class="ic ic-sm">${Icon.example}</i> Ví dụ</div>
         <button class="py-btn" title="Bật/tắt phiên âm" onclick="toggleItemPy(this,'vocab-card')">${Icon.volume}</button>
       </div>
-      <div class="vc-ex-zh">${escTxt(v.ex_zh)}</div>
-      <div class="vc-ex-py">${escTxt(v.ex_py)}</div>
-      <div class="vc-ex-vn">${escTxt(v.ex_vn)}</div>
+      <div class="vc-ex-list">${(() => {
+        const exs = getExamples(v);
+        if(!exs.length) return '<div class="vc-ex-empty">Chưa có ví dụ</div>';
+        return exs.map((e,i)=>`
+        <div class="vc-ex-item">
+          <div class="vc-ex-zh">${exs.length>1?`<span class="vc-ex-n">${i+1}.</span>`:''}${escTxt(e.zh)}</div>
+          <div class="vc-ex-py">${escTxt(e.py||'')}</div>
+          <div class="vc-ex-vn">${escTxt(e.vn||'')}</div>
+        </div>`).join('');
+      })()}</div>
     </div>`;
     g.appendChild(d);
   });
@@ -387,7 +401,8 @@ function updateFlash(){
   document.getElementById('ff-py').textContent=v.py;
   document.getElementById('fb-vn').textContent=v.vn;
   document.getElementById('fb-py').textContent=v.py;
-  document.getElementById('fb-ex').textContent=v.ex_zh+' — '+v.ex_vn;
+  const exs=getExamples(v);
+  document.getElementById('fb-ex').innerHTML=exs.length?exs.map(e=>escTxt(e.zh)+(e.vn?' — '+escTxt(e.vn):'')).join('<br>'):'<span style="color:var(--soft);font-style:italic">Chưa có ví dụ</span>';
   document.getElementById('flash-ctr').textContent=(fIdx+1)+' / '+fOrder.length;
   document.getElementById('flash-card').classList.remove('flipped');
   fFlip=false;
