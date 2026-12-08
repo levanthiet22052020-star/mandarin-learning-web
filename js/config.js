@@ -1,12 +1,21 @@
 /* ============================================
-   HSK Web · Config
-   Cấu hình API base URL để load dữ liệu động.
-   - Local:    http://localhost:4000
-   - Render:   https://mandarin-learning-api.onrender.com (đổi theo URL thật)
+   HSK Web · Config — nguồn dữ liệu
+   ────────────────────────────────────────────
+   1) SUPABASE (nền tảng mới — ưu tiên cao nhất):
+      Điền URL + anon/publishable key từ
+      Supabase Dashboard → Project Settings → API.
+      Để trống ⇒ bỏ qua Supabase.
+   2) API Express cũ: DEFAULT_API_BASE
+      - Local:  http://localhost:4000
+      - Render: https://mandarin-learning-api.onrender.com
+   3) Fallback cuối: data.js local (chạy offline).
 
-   ⚠️ KHI DEPLOY LÊN RENDER:
-   Sửa dòng DEFAULT_API_BASE thành URL Render gán cho backend.
+   ⚠️ Anon key là key công khai (bảo mật do RLS lo),
+   nhưng vẫn KHÔNG dùng service_role key ở đây.
    ============================================ */
+
+const SUPABASE_URL = 'https://jfgaftmbacspcppfngsj.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_tb2k3Z65Nr2GDb6gB3R7kw_9UeaixF6';
 
 const DEFAULT_API_BASE = 'https://mandarin-learning-api.onrender.com';
 

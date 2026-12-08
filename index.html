@@ -5,33 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSK · Bài 12 · 昨天下雪了</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=3">
+<link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 
 <!-- HEADER -->
 <header class="site-header">
-  <div class="snowflakes" id="snow"></div>
-  <div class="header-badge" id="hdr-badge">Bài 12</div>
-  <div class="header-zh" id="hdr-zh">昨天下雪了</div>
-  <div class="header-py" id="hdr-py">Zuótiān xià xuě le</div>
-  <div class="header-vn" id="hdr-vn">Hôm qua tuyết rơi rồi</div>
-  <div class="header-meta" id="hdr-meta"></div>
+  <div class="header-inner">
+    <div class="snowflakes" id="snow"></div>
+    <div class="header-badge"><span id="hdr-badge">Bài 12</span><span class="header-hsk" id="hdr-hsk" style="display:none;"></span></div>
+    <div class="header-zh-row">
+      <div class="header-zh" id="hdr-zh">昨天下雪了</div>
+      <button class="header-speak" id="hdr-speak" title="Nghe tiêu đề bài học" aria-label="Nghe tiêu đề bài học">🔊</button>
+    </div>
+    <div class="header-py" id="hdr-py">Zuótiān xià xuě le</div>
+    <div class="header-vn" id="hdr-vn">Hôm qua tuyết rơi rồi</div>
+    <div class="header-meta" id="hdr-meta"></div>
+  </div>
 </header>
+
+<!-- THANH DÍNH HỌC TẬP: âm thanh + chế độ tập trung + điều hướng mục -->
+<div class="study-sticky">
+<div class="study-tools" id="study-tools">
+  <div class="study-tools-inner">
+    <span class="st-lbl">Âm thanh</span>
+    <button class="st-btn" id="st-rate" onclick="toggleSpeechRate()" title="Đổi tốc độ đọc tiếng Trung (0.75× / 1×)">🐢 Chậm</button>
+    <button class="st-btn" id="st-fx" onclick="toggleSfx()" title="Bật/tắt âm thanh phản hồi (đúng/sai)">🔔 Âm phản hồi: bật</button>
+    <span class="st-sep"></span>
+    <button class="st-btn" id="st-focus" onclick="toggleFocusMode()" title="Thu gọn giao diện, chỉ còn nội dung học (phím F)">🎯 Tập trung <kbd>F</kbd></button>
+    <button class="st-btn" onclick="stopAllAudio()" title="Dừng mọi âm thanh đang phát">⏹ Dừng</button>
+  </div>
+</div>
 
 <!-- TABS -->
 <nav class="tab-nav">
-  <button class="tab-btn active" onclick="showTab('warmup',this)"><i class="ic" data-icon="target"></i> Khởi động</button>
-  <button class="tab-btn" onclick="showTab('vocab',this)"><i class="ic" data-icon="book"></i> Từ mới</button>
-  <button class="tab-btn" onclick="showTab('flash',this)"><i class="ic" data-icon="card"></i> Thẻ nhớ</button>
-  <button class="tab-btn" onclick="showTab('grammar',this)"><i class="ic" data-icon="compass"></i> Ngữ pháp</button>
-  <button class="tab-btn" onclick="showTab('dialog',this)"><i class="ic" data-icon="chat"></i> Hội thoại</button>
-  <button class="tab-btn" onclick="showTab('fill',this)"><i class="ic" data-icon="pen"></i> Điền từ</button>
-  <button class="tab-btn" onclick="showTab('sort',this)"><i class="ic" data-icon="shuffle"></i> Sắp xếp</button>
-  <button class="tab-btn" onclick="showTab('match',this)"><i class="ic" data-icon="link"></i> Nối câu</button>
-  <button class="tab-btn" onclick="showTab('mc',this)"><i class="ic" data-icon="target"></i> Trắc nghiệm</button>
-  <button class="tab-btn" onclick="showTab('convo',this)"><i class="ic" data-icon="mic"></i> Luyện nói</button>
+  <div class="tab-nav-inner">
+    <div class="tab-group"><span class="tab-group-label">Học</span>
+      <button class="tab-btn active" onclick="showTab('warmup',this)"><i class="ic" data-icon="target"></i> Khởi động</button>
+      <button class="tab-btn" onclick="showTab('vocab',this)"><i class="ic" data-icon="book"></i> Từ mới</button>
+      <button class="tab-btn" onclick="showTab('flash',this)"><i class="ic" data-icon="card"></i> Thẻ nhớ</button>
+      <button class="tab-btn" onclick="showTab('grammar',this)"><i class="ic" data-icon="compass"></i> Ngữ pháp</button>
+      <button class="tab-btn" onclick="showTab('dialog',this)"><i class="ic" data-icon="chat"></i> Hội thoại</button>
+    </div>
+    <span class="tab-sep"></span>
+    <div class="tab-group"><span class="tab-group-label">Luyện</span>
+      <button class="tab-btn" onclick="showTab('fill',this)"><i class="ic" data-icon="pen"></i> Điền từ</button>
+      <button class="tab-btn" onclick="showTab('sort',this)"><i class="ic" data-icon="shuffle"></i> Sắp xếp</button>
+      <button class="tab-btn" onclick="showTab('match',this)"><i class="ic" data-icon="link"></i> Nối câu</button>
+      <button class="tab-btn" onclick="showTab('mc',this)"><i class="ic" data-icon="target"></i> Trắc nghiệm</button>
+      <button class="tab-btn" onclick="showTab('convo',this)"><i class="ic" data-icon="mic"></i> Luyện nói</button>
+    </div>
+  </div>
 </nav>
+</div>
 
 <div class="main">
 
@@ -55,7 +81,7 @@
 <div id="vocab" class="section">
   <div class="sec-head">
     <div class="sec-title"><i class="ic" data-icon="book"></i> Từ mới <span class="sec-badge" id="vocab-count-badge"></span></div>
-    <div class="sec-sub">👆 Lướt xuống để xem danh sách từ · Bấm 🔊 bên mỗi từ để xem phiên âm</div>
+    <div class="sec-sub">Bấm nút loa cạnh mỗi từ hoặc ví dụ để nghe phát âm · Bấm Py để ẩn/hiện phiên âm ví dụ</div>
   </div>
   <div class="vocab-grid" id="vocab-grid"></div>
 </div>
@@ -66,10 +92,16 @@
     <div class="sec-title"><i class="ic" data-icon="card"></i> Thẻ nhớ nhanh</div>
     <div class="sec-sub">Đoán nghĩa trước, rồi bấm lật thẻ kiểm tra</div>
   </div>
+  <div class="flash-progress"><div class="flash-progress-fill" id="flash-prog" style="width:0%"></div></div>
+  <div class="flash-keys">Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>←</kbd>/<kbd>→</kbd> chuyển thẻ · <kbd>S</kbd> nghe lại</div>
   <div class="flash-nav">
     <button class="flash-btn" onclick="flashPrev()">←</button>
     <span class="flash-ctr" id="flash-ctr">1 / 24</span>
     <button class="flash-btn" onclick="flashNext()">→</button>
+  </div>
+  <div class="flash-tools">
+    <button class="seq-btn" id="flash-speak" onclick="speakFlash()" title="Nghe từ này"><i class="ic" data-icon="volume"></i> Nghe</button>
+    <label class="st-switch"><input type="checkbox" id="flash-auto" onchange="onFlashAutoChange(this)"> Tự đọc khi đổi thẻ</label>
   </div>
   <div class="flash-wrap">
     <div class="flash-outer" id="flash-card" onclick="flipFlash()">
@@ -108,6 +140,7 @@
     <div class="sec-sub">Ba tình huống hội thoại trong bài học</div>
   </div>
   <div class="dlg-tabs" id="dlg-tabs"></div>
+  <div class="dlg-play-row" id="dlg-play-row"></div>
   <div id="dlg-wrap"></div>
 </div>
 
@@ -178,7 +211,7 @@
 <div id="convo" class="section">
   <div class="sec-head">
     <div class="sec-title"><i class="ic" data-icon="mic"></i> Luyện hội thoại</div>
-    <div class="sec-sub">Chọn vai, đọc câu hỏi, gõ câu trả lời của bạn rồi xem câu mẫu · Bấm 🔊 để xem phiên âm</div>
+    <div class="sec-sub">Nghe câu hỏi, gõ câu trả lời tiếng Trung của bạn rồi đối chiếu câu mẫu · Bấm Py để hiện phiên âm</div>
   </div>
   <div id="convo-wrap"></div>
 </div>
@@ -192,9 +225,12 @@
 
 </div><!-- /main -->
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="js/data.js?v=4"></script>
 <script src="js/config.js"></script>
 <script src="js/icons.js"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/audio.js"></script>
+<script src="js/supabase-loader.js"></script>
+<script src="js/app.js?v=6"></script>
 </body>
 </html>
